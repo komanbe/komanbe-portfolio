@@ -9,6 +9,9 @@
    - 動くのは波、レンズ、縦書き、見出しの黒い帯。動きを減らす設定では止まる */
 
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+/* Outfit が届くまで出す書体。幅をそろえ、狭い画面で題やメニューがはみ出さないようにする */
+@font-face{font-family:'Outfit Fallback';font-weight:400;src:local('Arial'),local('ArialMT');size-adjust:97%;unicode-range:U+20-7E}
+@font-face{font-family:'Outfit Fallback';font-weight:800;src:local('Arial Bold'),local('Arial-BoldMT');size-adjust:97%;unicode-range:U+20-7E}
 :root{
   --bg:hsl(212,14%,94%);
   --border:hsl(212,9%,80%);
@@ -16,7 +19,7 @@
   --text-sub:#4a4f56;
   --link-line:rgba(10,10,10,.38);
   --font-body:'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic',sans-serif;
-  --font-display:'Outfit','Zen Kaku Gothic New','Hiragino Sans','Yu Gothic',sans-serif;
+  --font-display:'Outfit','Outfit Fallback','Zen Kaku Gothic New','Hiragino Sans','Yu Gothic',sans-serif;
   --font-serif:'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho',serif;
   --fs-s:.8125rem;
   --fs-m:.9375rem;
@@ -112,7 +115,8 @@ main>section{background:var(--bg);scroll-margin-top:calc(var(--nav-h)*-1)}
 .pub-title{font-size:var(--fs-m);font-weight:500;line-height:1.7}
 .pub-content strong{color:var(--text)}
 .pub-venue,.pub-tag{margin-right:.75em}
-.pub-tag,.pub-link,.nb{white-space:nowrap}
+.pub-link,.nb{white-space:nowrap}
+.pub-tag{display:inline-block;max-width:100%}
 p,dd,figcaption,.pub-title,.timeline-title,.row-text,.media-info h4{text-wrap:pretty}
 .media-info :is(h3,h4),.timeline-title{font-size:var(--fs-m);font-weight:500;line-height:1.7}
 .timeline-title,.timeline-desc{grid-column:2}
@@ -130,6 +134,8 @@ p,dd,figcaption,.pub-title,.timeline-title,.row-text,.media-info h4{text-wrap:pr
 .photo-row{display:flex;gap:1rem}
 .photo-row figure{flex:var(--ar) 1 0;min-width:0}
 .photo-row :is(img,video){width:100%;height:auto;aspect-ratio:var(--ar)}
+.photo-row video:not([controls]){cursor:pointer}
+.play{margin:-.4rem 0 -.4rem 1em;padding-block:.4rem;color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
 figcaption{margin-top:.5rem;font-size:var(--fs-s);line-height:1.6;color:var(--text-sub)}
 .about-catch{font-family:var(--font-serif);font-size:var(--fs-xl);font-weight:600;line-height:1.6;letter-spacing:.04em}
 .about-body{max-width:38em;margin-top:1.5rem;line-height:2}
@@ -138,8 +144,8 @@ figcaption{margin-top:.5rem;font-size:var(--fs-s);line-height:1.6;color:var(--te
 .text-button{margin-top:1.5rem;padding-block:.6rem;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.4em}
 .keywords{display:flex;flex-wrap:wrap;gap:.1rem 1.25rem;margin-top:2rem;max-width:46em;font-size:var(--fs-s);color:var(--text-sub)}
 
-/* 縦書きの一文。余白のある幅では左端に留まり、狭い幅では本文の横に入る */
-.tategaki{float:right;margin:.4rem 0 1.25rem 1.5rem;writing-mode:vertical-rl;font-family:var(--font-serif);font-size:var(--fs-m);font-weight:600;letter-spacing:.35em;line-height:1;color:var(--text-sub);white-space:nowrap}
+/* 縦書きの一文。余白のある幅では左端に留まり、狭い幅では短い行が並ぶ肩書の横に入る */
+.tategaki{float:right;margin:2.4rem 0 0 1.5rem;writing-mode:vertical-rl;font-family:var(--font-serif);font-size:var(--fs-m);font-weight:600;letter-spacing:.35em;line-height:1;color:var(--text-sub);white-space:nowrap}
 .tategaki .char{display:inline-block;white-space:pre}
 @media(prefers-reduced-motion:no-preference){
   .tategaki .char{opacity:0;transform:translateX(4px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
@@ -152,7 +158,9 @@ figcaption{margin-top:.5rem;font-size:var(--fs-s);line-height:1.6;color:var(--te
 .themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem 3rem}
 .theme{border-top:1px solid var(--border);padding-top:1.25rem}
 .theme h3,.work-body h4{font-family:var(--font-serif);font-size:var(--fs-l);font-weight:600;line-height:1.55;text-wrap:balance;word-break:auto-phrase}
-.work-body h4 span{display:inline-block}
+/* 「名前｜説明」の題は2行に分け、説明を小さくする。区切りの記号は読み上げと検索にだけ残す */
+.part{display:block}
+.part+.part{font-size:var(--fs-m)}
 .theme p{margin-top:.75rem}
 
 /* プロジェクト。写真は切り抜かず、縦横の比のまま見せる */
@@ -255,6 +263,9 @@ html:has(dialog[open]){overflow:hidden}
 
 /* 英語の画面 */
 html[lang=en] body{line-height:1.7}
+/* かなは字の左に空きがある。大きな題だけ、その分を左へ寄せて下の行とそろえる */
+html[lang=ja] .hero-lead{margin-left:-.1em}
+html[lang=ja] .work-title{margin-left:calc(var(--lsb,.03em)*-1)}
 html[lang=en] .hero-lead{letter-spacing:-.01em;line-height:1.25}
 html[lang=en] .sec-title{font-weight:800;letter-spacing:-.03em;line-height:1.15}
 html[lang=en] .about-catch{letter-spacing:0}
@@ -291,7 +302,7 @@ html[lang=en] .facts>div{grid-template-columns:5.5rem minmax(0,1fr)}
   .cat,.pub-counts{margin-bottom:2.5rem}
   .works-group{margin-bottom:3rem}
   .nav>.wrap{gap:1.1rem}
-  .nav-logo{font-size:1.0625rem;padding-block:.6rem}
+  .nav-logo{font-size:min(1.0625rem,4.4vw);padding-block:.6rem}
   :is(.lbl,.pub-more,.media-info,.row-text,.crumb,.footer,.sec-body p) a{padding-block:.3rem}
   .hero{min-height:calc(100svh - 6rem)}
   .hero>.wrap{row-gap:2.5rem;padding-block:2.5rem 1.5rem}
@@ -304,6 +315,8 @@ html[lang=en] .facts>div{grid-template-columns:5.5rem minmax(0,1fr)}
   .photo-row{display:contents}
   .photo-row figure{flex:0 0 calc(12rem*var(--ar));scroll-snap-align:start}
   .work .sec{padding-block:2.75rem}
+  html[lang=ja] .hero-lead{margin-left:-.06em}
+  html[lang=ja] .work-title{margin-left:calc(min(var(--lsb,.03em),.1em)*-1)}
   .work-title{font-size:min(7.4vw,2.75rem)}
   .title-sub{display:block;margin-left:0}
   .steps li{grid-template-columns:1.5rem minmax(0,1fr);column-gap:.75rem}
@@ -334,6 +347,8 @@ html[lang=en] .facts>div{grid-template-columns:5.5rem minmax(0,1fr)}
   .fold-toggle{display:block;width:100%;margin-top:1rem;padding:.75rem 1rem;border:1px solid var(--text-sub);border-radius:999px;font-weight:500}
   #contact .sec{padding-block:5rem 4rem}
 }
+
+@media(max-width:379px){.nav>.wrap{gap:.75rem}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{.nav,#vanta-bg,.cursor-lens,.fold-toggle{display:none}.is-collapsed>.fold-item{display:grid!important}}

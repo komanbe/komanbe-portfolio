@@ -175,23 +175,47 @@ function nameLinks(){
 nameLinks();
 document.addEventListener('langchange',nameLinks);
 
-/* 日付、ページ番号、「Hack-1」が途中で折り返さないようにする */
+/* ===== 折り返しの位置。途中で切れると読みにくい語をひとまとまりにする ===== */
+const UNIT=/\d{4}[–〜-]\d{2,4}年?(?!\d)|\d{4}年(?:\d{1,2}月(?:\d{1,2}日)?)?(?:〜(?:\d{1,2}(?:月(?:\d{1,2}日)?|日))?)?|(?:pp\.)?[A-Za-z0-9]*\d-[A-Za-z]*\d+|Hack-1グランプリ|(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]* (?:\d{1,2}(?:[–-]\d{1,2})?, )?\d{4}|株式会社[A-Za-z][A-Za-z0-9 ]*[A-Za-z0-9]/g;
+const KATAKANA=/[ァ-ヶー]{4,}/g;
+const COUNT=/[ァ-ヶー一-龠]{0,8}\d+(?:件|本)?/g;
+function group(node,at,len){
+  const d=node.splitText(at), s=document.createElement('span');
+  d.splitText(len);
+  s.className='nb';d.replaceWith(s);s.append(d);
+}
+function textNodes(el){
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), out=[];
+  while(w.nextNode())if(w.currentNode.data.trim()&&!w.currentNode.parentElement.closest('.nb'))out.push(w.currentNode);
+  return out;
+}
 function keepTogether(){
-  const unit=/\d{4}[–〜-]\d{2,4}年?(?!\d)|\d{4}年(?:\d{1,2}月(?:\d{1,2}日)?)?(?:〜(?:\d{1,2}(?:月(?:\d{1,2}日)?|日))?)?|(?:pp\.)?[A-Za-z0-9]*\d-[A-Za-z]*\d+|Hack-1グランプリ|(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]* (?:\d{1,2}(?:[–-]\d{1,2})?, )?\d{4}/;
-  $$('.pub-title,.pub-venue,.media-info,.timeline-title,.timeline-desc,.work-body,.theme,.about-body,.video-item,.row-text,.facts,.work-lead,.sec-body>p,.steps,.uses').forEach(el=>{
-    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), found=[];
-    while(w.nextNode())if(unit.test(w.currentNode.data)&&!w.currentNode.parentElement.closest('.nb'))found.push(w.currentNode);
-    found.forEach(n=>{
-      for(let m;(m=unit.exec(n.data));){
-        const d=n.splitText(m.index), s=document.createElement('span');
-        n=d.splitText(m[0].length);
-        s.className='nb';d.replaceWith(s);s.append(d);
-      }
-    });
+  /* 段落の最後の行に「ます。」だけが残らないようにする */
+  if(!isEn())$$('.about-body,.theme p,.work-body>p,.work-lead,.sec-body>p,.steps p,.uses p,.contact-main p').forEach(el=>{
+    const n=textNodes(el).pop(), m=n&&el.textContent.length>24&&n.data.match(/^(.*[をはがにでとものへや、・])([^。]{5,13}。)\s*$/s);
+    if(m)group(n,m[1].length,m[2].length);
   });
+  const run=(sel,re,skip)=>$$(sel).forEach(el=>textNodes(el).forEach(n=>[...n.data.matchAll(re)].reverse().forEach(m=>{if(!skip||!skip(m[0]))group(n,m.index,m[0].length)})));
+  /* 日付、ページ番号、会社名 */
+  run('.pub-title,.pub-venue,.media-info,.timeline-title,.timeline-desc,.work-body,.work-title,.theme,.about-body,.video-item,.row-text,.facts,.work-lead,.sec-body>p,.steps,.uses,.contact-main',UNIT);
+  /* 目立つ文章のカタカナの語。題は、ブラウザが文節で折り返せないときだけまとめる。長すぎる語は狭い画面からはみ出すので除く */
+  run('.about-body,.work-lead,.contact-main p'+(CSS.supports('word-break','auto-phrase')?'':',.theme h3,.work-body h4,.work-title,.facts dd'),KATAKANA,t=>t.length>12);
+  /* 「ポスター3」「著書2件」のような、名前と数 */
+  if(!isEn())run('.pub-count .sub',COUNT);
 }
 keepTogether();
 document.addEventListener('langchange',keepTogether);
+
+/* ===== 写真の並びにある動画。押すまでは写真と同じ見た目にする ===== */
+$$('.play').forEach(b=>{
+  const v=$('video',b.closest('figure'));
+  const rest=()=>{v.controls=false;b.hidden=false};
+  const play=()=>{v.controls=true;b.hidden=true;v.focus();v.play().catch(()=>{})};
+  rest();
+  b.addEventListener('click',play);
+  v.addEventListener('click',e=>{if(!v.controls){e.preventDefault();play()}});
+  v.addEventListener('ended',()=>{rest();v.load()});
+});
 
 /* ===== 詳しいプロフィール ===== */
 (function(){
