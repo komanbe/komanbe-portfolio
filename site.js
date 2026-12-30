@@ -7,8 +7,17 @@ const $=(s,p)=>(p||document).querySelector(s);
 const $$=(s,p)=>[...(p||document).querySelectorAll(s)];
 const isEn=()=>root.lang==='en';
 
+/* Safari では、CSS が届く前にこのファイルが動くことがある。書体の CSS だけが残っていても、どの CSS も効いていない。
+   大きさと位置を測って使うので、全部の CSS が届いてから始める。届かないときも、読み込みの終わりには始める */
+const parsed=new Promise(done=>document.addEventListener('DOMContentLoaded',done,{once:true}));
+const loaded=new Promise(done=>addEventListener('load',done,{once:true}));
+const styled=$$('link[rel=stylesheet]').filter(link=>!link.sheet).map(link=>new Promise(done=>{link.onload=link.onerror=done}));
+Promise.race([loaded,Promise.all(styled)]).then(start);
+
+function start(){
+
 // 開いた直後は目的の場所へすぐ着き、そのあとの移動だけをなめらかにする
-addEventListener('load',()=>setTimeout(()=>root.classList.add('ready'),600));
+loaded.then(()=>setTimeout(()=>root.classList.add('ready'),600));
 
 /* ===== 時刻で変わる色。地と線が一日かけて少しずつ変わる ===== */
 function dayColors(){
@@ -177,7 +186,7 @@ document.addEventListener('langchange',nameLinks);
 
 /* ===== 折り返しの位置。途中で切れると読みにくい語をひとまとまりにする ===== */
 const UNIT=/\d{4}[–〜-]\d{2,4}年?(?!\d)|\d{4}年(?:\d{1,2}月(?:\d{1,2}日)?)?(?:〜(?:\d{1,2}(?:月(?:\d{1,2}日)?|日))?)?|(?:pp\.)?[A-Za-z0-9]*\d-[A-Za-z]*\d+|Hack-1グランプリ|(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]* (?:\d{1,2}(?:[–-]\d{1,2})?, )?\d{4}|株式会社[A-Za-z][A-Za-z0-9 ]*[A-Za-z0-9]/g;
-const KATAKANA=/[ァ-ヶー]{4,}/g;
+const KATAKANA=/[ァ-ヶー]{4,}[とのやをはがにで]?/g;
 const COUNT=/[ァ-ヶー一-龠]{0,8}\d+(?:件|本)?/g;
 function group(node,at,len){
   const d=node.splitText(at), s=document.createElement('span');
@@ -198,8 +207,8 @@ function keepTogether(){
   const run=(sel,re,skip)=>$$(sel).forEach(el=>textNodes(el).forEach(n=>[...n.data.matchAll(re)].reverse().forEach(m=>{if(!skip||!skip(m[0]))group(n,m.index,m[0].length)})));
   /* 日付、ページ番号、会社名 */
   run('.pub-title,.pub-venue,.media-info,.timeline-title,.timeline-desc,.work-body,.work-title,.theme,.about-body,.video-item,.row-text,.facts,.work-lead,.sec-body>p,.steps,.uses,.contact-main',UNIT);
-  /* 目立つ文章のカタカナの語。題は、ブラウザが文節で折り返せないときだけまとめる。長すぎる語は狭い画面からはみ出すので除く */
-  run('.about-body,.work-lead,.contact-main p'+(CSS.supports('word-break','auto-phrase')?'':',.theme h3,.work-body h4,.work-title,.facts dd'),KATAKANA,t=>t.length>12);
+  /* 目立つ文章のカタカナの語。題は、文節で折り返せないブラウザ（Safari など）でだけまとめる。長すぎる語は狭い画面からはみ出すので除く */
+  run('.about-body,.work-lead,.contact-main p'+(CSS.supports('word-break','auto-phrase')?'':',.sec-title,.theme h3,.work-body h4,.work-title,.facts dd'),KATAKANA,t=>t.length>13);
   /* 「ポスター3」「著書2件」のような、名前と数 */
   if(!isEn())run('.pub-count .sub',COUNT);
 }
@@ -253,7 +262,7 @@ $$('.play').forEach(b=>{
     const a=e.target.closest&&e.target.closest('a[href^="#"]');
     if(a)openFor(target(a.getAttribute('href')));
   },true);
-  addEventListener('load',()=>setTimeout(reveal,300));
+  loaded.then(()=>setTimeout(reveal,300));
   addEventListener('hashchange',reveal);
   document.addEventListener('langchange',()=>toggles.forEach(render));
   function setup(){
@@ -281,7 +290,7 @@ $$('.play').forEach(b=>{
 })();
 
 /* ===== 波。最初の画面とお問い合わせの後ろだけで動き、見えていない間は描かない ===== */
-document.addEventListener('DOMContentLoaded',()=>{
+parsed.then(()=>{
   const el=$('#vanta-bg');
   if(!el||!window.VANTA||!VANTA.WAVES)return;
   let waves;
@@ -338,4 +347,5 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.addEventListener('touchstart',bubble,{passive:true});
   document.addEventListener('touchmove',bubble,{passive:true});
 })();
+}
 })();
