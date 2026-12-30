@@ -198,15 +198,25 @@ function textNodes(el){
   while(w.nextNode())if(w.currentNode.data.trim()&&!w.currentNode.parentElement.closest('.nb'))out.push(w.currentNode);
   return out;
 }
+/* その文字が、段落や見出しの一番初めか、改行のすぐあとにあるか */
+function startsLine(node){
+  const inline=el=>getComputedStyle(el).display.startsWith('inline');
+  for(let e=node;;e=e.parentElement){
+    let p=e.previousSibling;
+    while(p&&p.nodeType!==1&&!p.data.trim())p=p.previousSibling;
+    if(p)return p.nodeType===1&&(p.nodeName==='BR'||!inline(p));
+    if(!inline(e.parentElement))return true;
+  }
+}
 function keepTogether(){
   /* 段落の最後の行に「ます。」だけが残らないようにする */
   if(!isEn())$$('.about-body,.theme p,.work-body>p,.work-lead,.sec-body>p,.steps p,.uses p,.contact-main p').forEach(el=>{
     const n=textNodes(el).pop(), m=n&&el.textContent.length>24&&n.data.match(/^(.*[をはがにでとものへや、・])([^。]{5,13}。)\s*$/s);
     if(m)group(n,m[1].length,m[2].length);
   });
-  const run=(sel,re,skip)=>$$(sel).forEach(el=>textNodes(el).forEach(n=>[...n.data.matchAll(re)].reverse().forEach(m=>{if(!skip||!skip(m[0]))group(n,m.index,m[0].length)})));
-  /* 日付、ページ番号、会社名 */
-  run('.pub-title,.pub-venue,.media-info,.timeline-title,.timeline-desc,.work-body,.work-title,.theme,.about-body,.video-item,.row-text,.facts,.work-lead,.sec-body>p,.steps,.uses,.contact-main',UNIT);
+  const run=(sel,re,skip)=>$$(sel).forEach(el=>textNodes(el).forEach(n=>[...n.data.matchAll(re)].reverse().forEach(m=>{if(!skip||!skip(m[0],n,m.index))group(n,m.index,m[0].length)})));
+  /* 日付、ページ番号、会社名。行の初めにあれば途中で折れないので、そのままにする。まとめると、Safari が会社名の前にわずかな空きを足す */
+  run('.pub-title,.pub-venue,.media-info,.timeline-title,.timeline-desc,.work-body,.work-title,.theme,.about-body,.video-item,.row-text,.facts,.work-lead,.sec-body>p,.steps,.uses,.contact-main',UNIT,(t,n,at)=>!n.data.slice(0,at).trim()&&startsLine(n));
   /* 目立つ文章のカタカナの語。題は、文節で折り返せないブラウザ（Safari など）でだけまとめる。長すぎる語は狭い画面からはみ出すので除く */
   run('.about-body,.work-lead,.contact-main p'+(CSS.supports('word-break','auto-phrase')?'':',.sec-title,.theme h3,.work-body h4,.work-title,.facts dd'),KATAKANA,t=>t.length>13);
   /* 「ポスター3」「著書2件」のような、名前と数 */
