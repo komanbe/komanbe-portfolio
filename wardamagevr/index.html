@@ -3,9 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>戦災VR — Shohei Komatsu</title>
+<title>戦災VR — 小松尚平 / Shohei Komatsu</title>
 <meta name="description" content="戦災の写真や3Dデータ、報道映像から生成した空間を地図上に配置し、VRで複数人が同じ場所に集まって体験できるシステム。東京大学大学院 渡邉英徳研究室。">
-<meta property="og:title" content="戦災VR — Shohei Komatsu">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://komanbe.com/wardamagevr/">
+<meta property="og:title" content="戦災VR — 小松尚平 / Shohei Komatsu">
 <meta property="og:description" content="戦災の写真や3Dデータ、報道映像から生成した空間を地図上に配置し、VRで複数人が同じ場所に集まって体験できるシステム。東京大学大学院 渡邉英徳研究室。">
 <meta property="og:image" content="https://komanbe.com/wardamagevr/img/multiuser.jpg">
 <meta property="og:image:width" content="1280">
@@ -15,417 +17,160 @@
 <meta property="og:site_name" content="小松尚平 / Shohei Komatsu">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="戦災VR — Shohei Komatsu">
-<meta name="twitter:image" content="https://komanbe.com/wardamagevr/img/multiuser.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://komanbe.com/wardamagevr/#page","url":"https://komanbe.com/wardamagevr/","name":"戦災VR — 小松尚平 / Shohei Komatsu","inLanguage":"ja","isPartOf":{"@id":"https://komanbe.com/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://komanbe.com/wardamagevr/img/multiuser.jpg"},"description":"戦災の写真や3Dデータ、報道映像から生成した空間を地図上に配置し、VRで複数人が同じ場所に集まって体験できるシステム。東京大学大学院 渡邉英徳研究室。","datePublished":"2026-03-26","dateModified":"2026-12-31","author":{"@type":"Person","@id":"https://komanbe.com/#person","name":"小松尚平","url":"https://komanbe.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小松尚平","item":"https://komanbe.com/"},{"@type":"ListItem","position":2,"name":"戦災VR","item":"https://komanbe.com/wardamagevr/"}]}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Zen+Kaku+Gothic+New:wght@300;400;500;700;900&family=Shippori+Mincho+B1:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,300;1,400&family=Yuji+Mai&family=Sora:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg:#fafaf8;
-  --bg-alt:#f2f1ed;
-  --surface:#fff;
-  --border:#e5e4e0;
-  --border-light:#eeede9;
-  --text:#1a1a18;
-  --text-secondary:#6b6b66;
-  --text-tertiary:#9c9c96;
-  --accent-warm:#8b5e3c;
-  --font-body:'Zen Kaku Gothic New','Sora',system-ui,sans-serif;
-  --font-display:'Sora',system-ui,sans-serif;
-  --font-serif:'Shippori Mincho B1',serif;
-  --font-mono:'IBM Plex Mono',monospace;
-  --ease-out:cubic-bezier(0.16,1,0.3,1);
-  --nav-h:64px;
-}
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;cursor:none}
-a,button{cursor:pointer}
-body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-::selection{background:#1a1a18;color:#fafaf8}
-
-/* GEOMETRIC CANVAS */
-#geo-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 clamp(1.5rem,4vw,4rem);
-  background:rgba(250,250,248,.85);backdrop-filter:blur(20px) saturate(1.4);
-  border-bottom:1px solid var(--border-light)}
-.nav-logo{font-family:var(--font-display);font-weight:700;font-size:.9rem;letter-spacing:-.03em}
-.nav-back{font-size:.8rem;font-weight:500;color:var(--text-secondary);display:flex;align-items:center;gap:.4rem;
-  transition:color .3s}
-.nav-back:hover{color:var(--text)}
-
-/* HERO */
-.work-hero{padding:calc(var(--nav-h) + 4rem) clamp(1.5rem,4vw,4rem) 3rem;
-  position:relative;overflow:hidden;z-index:1}
-.work-hero-grid{position:absolute;inset:0;
-  background-image:linear-gradient(var(--border-light) 1px,transparent 1px),linear-gradient(90deg,var(--border-light) 1px,transparent 1px);
-  background-size:80px 80px;opacity:.4;pointer-events:none}
-.work-hero-content{position:relative;max-width:720px;
-  opacity:0;transform:translateY(24px);animation:revealUp .8s .2s var(--ease-out) forwards}
-.work-badge{font-family:var(--font-mono);font-size:.68rem;font-weight:500;
-  color:var(--text-tertiary);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.5rem}
-.work-title{font-family:var(--font-serif);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:900;
-  line-height:1.15;letter-spacing:-.02em;margin-bottom:.8rem}
-.work-subtitle{font-size:.9rem;color:var(--text-secondary);line-height:2;max-width:560px}
-@keyframes revealUp{to{opacity:1;transform:translateY(0)}}
-
-/* CONTENT */
-.work-content{max-width:720px;margin:0 auto;padding:2rem clamp(1.5rem,4vw,4rem) 4rem;position:relative;z-index:1}
-.work-section{margin-bottom:3rem;opacity:0;transform:translateY(24px);transition:all .7s var(--ease-out)}
-.work-section.visible{opacity:1;transform:none}
-.work-section h2{font-family:var(--font-serif);font-size:1.2rem;font-weight:700;margin-bottom:.8rem;
-  padding-bottom:.5rem;border-bottom:1px solid var(--border)}
-.work-section p{font-size:.88rem;color:var(--text-secondary);line-height:2}
-.work-section p+p{margin-top:.8rem}
-
-/* INFO GRID */
-.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1rem}
-@media(max-width:640px){.info-grid{grid-template-columns:1fr}}
-.info-card{padding:1rem;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
-.info-card .label{font-family:var(--font-mono);font-size:.62rem;font-weight:600;color:var(--text-tertiary);
-  letter-spacing:.1em;text-transform:uppercase;margin-bottom:.2rem}
-.info-card .value{font-size:.82rem;font-weight:500;line-height:1.5}
-
-/* IMAGE PLACEHOLDER */
-.image-placeholder{width:100%;aspect-ratio:16/9;border-radius:6px;
-  background:var(--bg-alt);border:1px solid var(--border);
-  display:flex;align-items:center;justify-content:center;
-  color:var(--text-tertiary);font-size:.78rem;margin:2rem 0;text-align:center}
-
-/* TECH TAGS */
-.tech-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.8rem}
-.tech-tag{font-family:var(--font-mono);font-size:.62rem;font-weight:500;padding:.25rem .55rem;
-  border-radius:4px;border:1px solid var(--border);color:var(--text-secondary);letter-spacing:.03em}
-
-/* RELATED */
-.related-section{padding:3rem clamp(1.5rem,4vw,4rem);background:var(--bg-alt);position:relative;z-index:1}
-.related-section h2{font-family:var(--font-serif);font-size:1.2rem;font-weight:700;text-align:center;margin-bottom:1.5rem}
-.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.6rem;max-width:720px;margin:0 auto}
-.related-card{padding:1.2rem;border:1px solid var(--border);border-radius:6px;background:var(--surface);
-  transition:all .3s var(--ease-out);display:block}
-.related-card:hover{border-color:var(--text-tertiary);transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.05)}
-.related-card h3{font-size:.88rem;font-weight:600;margin-bottom:.2rem}
-.related-card p{font-size:.75rem;color:var(--text-secondary);line-height:1.6}
-
-/* FIGURES */
-.work-figure{margin:0 0 3rem}
-.work-figure img{width:100%;display:block;border-radius:6px;border:1px solid var(--border)}
-.work-figure figcaption,.fig-grid figcaption{font-size:.72rem;color:var(--text-tertiary);margin-top:.5rem;line-height:1.6}
-.fig-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.6rem}
-@media(max-width:640px){.fig-grid{grid-template-columns:1fr}}
-.fig-grid figure{margin:0}
-.fig-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:6px;border:1px solid var(--border)}
-.fig-grid figure.span{grid-column:1/-1}.fig-grid figure.span img,.fig-grid figure.natural img{aspect-ratio:auto}
-.credit{display:block;font-size:.64rem}
-/* STEPS */
-.step-list{list-style:none;display:grid;gap:1rem;margin-top:1rem}
-.step{display:grid;grid-template-columns:2.2rem 1fr;gap:.8rem;align-items:start}
-.step-num{font-family:var(--font-mono);font-size:.72rem;font-weight:600;width:2.2rem;height:2.2rem;border-radius:50%;
-  border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-secondary);background:var(--surface)}
-.step h3{font-size:.92rem;font-weight:700;margin-bottom:.15rem}
-.step p{font-size:.84rem;color:var(--text-secondary);line-height:1.9}
-.work-section p.step-note{margin-top:1.2rem;font-size:.84rem}
-.step-note a,.work-section p a{border-bottom:1px solid var(--border);transition:border-color .3s}
-.step-note a:hover,.work-section p a:hover{border-color:var(--text)}
-/* ROW LISTS */
-.row-list{list-style:none;margin-top:.4rem}
-.row-list li{display:grid;grid-template-columns:4.8rem 1fr;gap:.8rem;padding:.6rem 0;border-bottom:1px solid var(--border-light);font-size:.84rem;line-height:1.7}
-.row-year{font-family:var(--font-mono);font-size:.7rem;color:var(--text-tertiary);padding-top:.15rem}
-.row-text a{border-bottom:1px solid var(--border);transition:border-color .3s}
-.row-text a:hover{border-color:var(--text)}
-.row-sub{display:block;font-size:.74rem;color:var(--text-tertiary)}
-/* FOOTER */
-footer{padding:2rem clamp(1.5rem,4vw,4rem);text-align:center;border-top:1px solid var(--border-light);
-  font-size:.7rem;color:var(--text-tertiary);position:relative;z-index:1}
-
-/* CURSOR LENS */
-.cursor-lens{position:fixed;width:130px;height:130px;pointer-events:none;z-index:9999;
-  border:1px solid rgba(100,180,200,.25);
-  background:radial-gradient(circle at 35% 35%,rgba(100,200,220,.08),rgba(160,120,200,.06),transparent 70%);
-  backdrop-filter:hue-rotate(160deg) saturate(1.8) brightness(1.08) contrast(1.05);
-  -webkit-backdrop-filter:hue-rotate(160deg) saturate(1.8) brightness(1.08) contrast(1.05);
-  transform:translate(-50%,-50%) scale(0);
-  transition:transform .4s var(--ease-out),opacity .4s,border-radius .6s;
-  opacity:0;animation:blobMorph 5s ease-in-out infinite;
-  will-change:transform,left,top,border-radius}
-.cursor-lens.active{transform:translate(-50%,-50%) scale(1);opacity:1}
-.cursor-lens.on-btn{transform:translate(-50%,-50%) scale(.25);opacity:.2;
-  backdrop-filter:none;-webkit-backdrop-filter:none;background:none;
-  border-color:var(--text);animation:none;border-radius:50%}
-.cursor-lens::before{content:'';position:absolute;inset:-1px;
-  border:1px solid rgba(200,220,255,.12);
-  animation:blobMorph 5s .8s ease-in-out infinite;pointer-events:none}
-.cursor-lens::after{content:'';position:absolute;
-  top:18%;left:22%;width:28%;height:18%;border-radius:50%;
-  background:radial-gradient(ellipse,rgba(255,255,255,.18),transparent);
-  filter:blur(4px);pointer-events:none}
-@keyframes blobMorph{
-  0%{border-radius:42% 58% 62% 38% / 46% 52% 48% 54%}
-  14%{border-radius:54% 46% 38% 62% / 58% 42% 58% 42%}
-  28%{border-radius:38% 62% 54% 46% / 42% 58% 38% 62%}
-  42%{border-radius:62% 38% 46% 54% / 54% 38% 62% 46%}
-  57%{border-radius:46% 54% 58% 42% / 38% 62% 42% 58%}
-  71%{border-radius:58% 42% 42% 58% / 62% 46% 54% 38%}
-  85%{border-radius:48% 52% 56% 44% / 52% 44% 56% 48%}
-  100%{border-radius:42% 58% 62% 38% / 46% 52% 48% 54%}
-}
-@media(hover:none){.cursor-lens{display:none}html,body,a,button{cursor:auto !important}}
-
-/* TATEGAKI */
-.tategaki{position:fixed;writing-mode:vertical-rl;z-index:2;pointer-events:none;user-select:none}
-.tategaki-left{left:clamp(.8rem,1.5vw,1.5rem);top:50%;transform:translateY(-50%)}
-.tategaki-jp{font-family:var(--font-serif);font-size:clamp(.85rem,1.2vw,1.05rem);font-weight:600;
-  color:var(--text);opacity:.35;letter-spacing:.35em;text-orientation:mixed;line-height:1}
-.tategaki-en{position:absolute;bottom:-.5em;left:0;
-  font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,1.6vw,1.4rem);font-weight:300;font-style:italic;
-  color:#8a7a6a;opacity:.38;letter-spacing:.05em;text-orientation:mixed;
-  text-transform:lowercase;line-height:1;transform:translateX(-.1em)}
-@media(max-width:1000px){.tategaki{display:none}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;800&family=Shippori+Mincho+B1:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=2dde76fb">
+<script src="/site.js?v=df283b95" defer></script>
 </head>
 <body>
+<header class="nav">
+  <div class="wrap">
+    <a href="/" class="nav-logo">Shohei Komatsu <span>/ Komanbe</span></a>
+    <nav class="nav-links" aria-label="サイトの目次"><a href="/#about">プロフィール</a><a href="/#research">研究</a><a href="/#publications">業績</a><a href="/#projects" aria-current="true">プロジェクト</a><a href="/#career">経歴</a><a href="/#media">メディア</a><a href="/#contact">お問い合わせ</a></nav>
+    <button class="nav-menu" type="button" aria-expanded="false" aria-controls="navMobile">メニュー</button>
+  </div>
+  <nav class="nav-mobile" id="navMobile" aria-label="サイトの目次"><a href="/#about">プロフィール</a><a href="/#research">研究</a><a href="/#publications">業績</a><a href="/#projects" aria-current="true">プロジェクト</a><a href="/#career">経歴</a><a href="/#media">メディア</a><a href="/#contact">お問い合わせ</a></nav>
+</header>
 
-<div class="cursor-lens" id="cursorLens"></div>
-<div class="tategaki tategaki-left">
-  <span class="tategaki-jp">研究とテクノロジーの間で</span>
-  <span class="tategaki-en">research and technology</span>
-</div>
-
-<canvas id="geo-canvas"></canvas>
-
-<nav>
-  <a href="../" class="nav-logo" style="display:flex;flex-direction:column;line-height:1.2;position:relative;font-family:'Outfit',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:-.04em">Shohei Komatsu <span style="font-weight:400;color:var(--text-tertiary)">/ Komanbe</span><span style="font-size:.52rem;font-weight:500;letter-spacing:.08em;color:var(--text-tertiary);text-transform:uppercase;margin-top:.1rem">VR Researcher & Design Engineer</span></a>
-  <a href="../" class="nav-back">&larr; Back</a>
-</nav>
-
-<div class="work-hero">
-  <div class="work-hero-grid"></div>
-  <div class="work-hero-content">
-    <div class="work-badge">Works / Research Project</div>
-    <h1 class="work-title">戦災VR</h1>
-    <p class="work-subtitle">
-      戦災の写真や3Dデータ、報道映像から生成した空間を地図上に配置し、VRで複数人が同じ場所に集まって体験できるシステム。
-      東京大学大学院 渡邉英徳研究室で研究開発を統括しています。
-    </p>
+<main class="work">
+<div class="wrap work-head">
+  <p class="crumb"><a href="/#projects">プロジェクト</a><span aria-hidden="true">/</span><a href="/#works-war">戦災VR・古写真VR</a></p>
+  <h1 class="work-title">戦災VR</h1>
+  <div class="work-intro">
+    <p class="work-lead">戦災の写真や3Dデータ、報道映像から生成した空間を地図上に配置し、VRで複数人が同じ場所に集まって体験できるシステム。東京大学大学院 渡邉英徳研究室で研究開発を統括しています。</p>
+    <dl class="facts">
+        <div><dt>所属</dt><dd>東京大学大学院 情報学環<br>渡邉英徳研究室</dd></div>
+        <div><dt>役割</dt><dd>研究開発統括<br>体験設計・開発</dd></div>
+        <div><dt>期間</dt><dd>2023年〜</dd></div>
+        <div><dt>受賞</dt><dd>日テレイマジナリウムアワード2023 XR部門大賞<br>JAPAN Metaverse Awards 2025 ベストプロトタイプ賞</dd></div>
+    </dl>
   </div>
 </div>
 
-<div class="work-content">
+<figure class="wrap work-figure"><img src="/wardamagevr/img/multiuser.jpg" width="1280" height="720" style="--ar:1.778;--w:1280px" alt="複数人がアバターで同じ空間に入るデモ"><figcaption>複数人がアバターで同じ空間に入るデモ</figcaption></figure>
 
-  <div class="work-section">
-    <div class="info-grid">
-      <div class="info-card">
-        <div class="label">Affiliation</div>
-        <div class="value">東京大学大学院 情報学環<br>渡邉英徳研究室</div>
-      </div>
-      <div class="info-card">
-        <div class="label">Role</div>
-        <div class="value">研究開発統括<br>体験設計・開発</div>
-      </div>
-      <div class="info-card">
-        <div class="label">Period</div>
-        <div class="value">2023 — Present</div>
-      </div>
-      <div class="info-card">
-        <div class="label">Awards</div>
-        <div class="value">日テレイマジナリウムアワード2023 XR部門大賞<br>JAPAN Metaverse Awards 2025 ベストプロトタイプ賞</div>
-      </div>
+<section id="overview">
+  <div class="wrap sec">
+    <div class="sec-head"><h2 class="sec-title">概要</h2></div>
+    <div class="sec-body">
+        <p>戦災VRは、戦災の写真や3Dデータ、報道映像から生成した空間を、3D Tiles・Cesium for Unity・3D Gaussian Splattingで地図上に配置し、VRで複数人が同じ場所に集まって体験できるようにしたシステムです。展示での体験を、視線・頭部の動き・瞳孔反応の計測と組み合わせて研究しています。</p>
+        <p>広島・長崎の戦災写真に加えて、ウクライナやガザの3Dデータ、報道映像から生成した空間も扱っています。</p>
     </div>
   </div>
+</section>
 
-  <figure class="work-figure work-section">
-    <img src="img/multiuser.jpg" alt="複数人がアバターで同じ空間に入るデモ">
-    <figcaption>複数人がアバターで同じ空間に入るデモ</figcaption>
-  </figure>
-
-  <div class="work-section">
-    <h2>概要</h2>
-    <p>
-      戦災VRは、戦災の写真や3Dデータ、報道映像から生成した空間を、3D Tiles・Cesium for Unity・3D Gaussian Splattingで地図上に配置し、
-      VRで複数人が同じ場所に集まって体験できるようにしたシステムです。
-      展示での体験を、視線・頭部の動き・瞳孔反応の計測と組み合わせて研究しています。
-    </p>
-    <p>
-      広島・長崎の戦災写真に加えて、ウクライナやガザの3Dデータ、報道映像から生成した空間も扱っています。
-    </p>
-  </div>
-
-  <div class="work-section">
-    <h2>制作工程</h2>
-    <ol class="step-list"><li class="step"><span class="step-num">01</span><div><h3>映像から3D空間へ</h3><p>アルジャジーラとの共同開発（東京大学大学院情報学環 メディア・コンテンツ総合研究機構とアルジャジーラ・メディア・ネットワークのMOUに基づく。2024年9月から開発責任者を担当）では、数秒の報道映像から3D Gaussian Splattingで空間を生成し、映像に映っていない建物の奥まで歩いて入れるようにしています。</p></div></li><li class="step"><span class="step-num">02</span><div><h3>複数人で同じ場所へ</h3><p>3D Tiles／Cesium for Unityで地図上に配置した空間に、複数人がアバターで集まれるようにしています。</p></div></li></ol>
-    <p class="step-note">来場者のアバターで古写真の中を歩く体験は、<a href="../oldphotovr/">古写真VR（アバター・フレーム）</a>として別にまとめています。</p>
-    <div class="fig-grid"><figure class="span"><img src="img/footage-to-3dgs.jpg" alt="報道映像（左）と、3D Gaussian Splattingで生成した空間（右）" loading="lazy"><figcaption>報道映像（左）と、3D Gaussian Splattingで生成した空間（右）<span class="credit">Original footage provided by Al Jazeera</span></figcaption></figure><figure class="natural"><img src="img/metaverse-award.jpg" alt="JAPAN Metaverse Awards 2025（ベストプロトタイプ賞）" loading="lazy"><figcaption>JAPAN Metaverse Awards 2025（ベストプロトタイプ賞）</figcaption></figure></div>
-  </div>
-
-  <div class="work-section">
-    <h2>展示</h2>
-    <ul class="row-list"><li><span class="row-year">2026</span><span class="row-text">NPT再検討会議に合わせた展示（日本生協連・東京大学大学院 渡邉英徳研究室）<span class="row-sub">ミレニアムヒルトン・ニューヨーク・ワン UN プラザ</span></span></li><li><span class="row-year">2026</span><span class="row-text">ミライの平和活動展 in 長崎 〜テクノロジーでつながる世界〜<span class="row-sub">長崎原爆資料館・ベネックス長崎ブリックホール</span></span></li><li><span class="row-year">2025</span><span class="row-text">特別展「つなぐ、つながる」（渡邉英徳研究室）<span class="row-sub">大阪・関西万博 国際連合パビリオン</span></span></li><li><span class="row-year">2025</span><span class="row-text">ミライの平和活動展 in 長崎 〜テクノロジーでつながる世界〜<span class="row-sub">長崎原爆資料館</span></span></li><li><span class="row-year">2024</span><span class="row-text">ミライの平和活動展 in 長崎 〜テクノロジーでつながる世界〜<span class="row-sub">長崎市役所</span></span></li><li><span class="row-year">2023–24</span><span class="row-text">東京都現代美術館「MOTアニュアル extra」（日テレイマジナリウムアワード2023 XR部門大賞受賞作として）<span class="row-sub">東京都現代美術館</span></span></li><li><span class="row-year">2023</span><span class="row-text">ミライの平和活動展〜テクノロジーでつながる世界〜<span class="row-sub">広島テレビ本社</span></span></li><li><span class="row-year">2023</span><span class="row-text">IVS2023 Kyoto<span class="row-sub">みやこめっせ京都</span></span></li></ul>
-  </div>
-
-  <div class="work-section">
-    <h2>受賞</h2>
-    <ul class="row-list"><li><span class="row-year">2025</span><span class="row-text"><a href="https://www.iii.u-tokyo.ac.jp/news/2025111723728" target="_blank" rel="noopener">JAPAN Metaverse Awards 2025 ベストプロトタイプ賞</a>（平和構築メタバース 戦災VR）<span class="row-sub">2025年10月8日、第5回 XR・メタバース総合展【秋】（幕張メッセ）</span></span></li><li><span class="row-year">2023</span><span class="row-text"><a href="https://www.iii.u-tokyo.ac.jp/news/2023120819891" target="_blank" rel="noopener">日テレイマジナリウムアワード2023 XR部門大賞</a></span></li></ul>
-  </div>
-
-  <div class="work-section">
-    <h2>メディア</h2>
-    <ul class="row-list"><li><span class="row-year">2026</span><span class="row-text"><a href="https://www.yomiuri.co.jp/local/kansai/news/20260831-GYO1T00021/" target="_blank" rel="noopener">読売新聞「原爆投下後のヒロシマを歩き回るアバターを開発…VR技術者が〈平和や被爆の実相を伝えるために〉できること」</a><span class="row-sub">特集「戦後81年」, 2026年8月31日</span></span></li><li><span class="row-year">2025–26</span><span class="row-text">港区「みなとNEWS」（港区平和青年団の講座での戦災VRの講義）</span></li><li><span class="row-year">2024</span><span class="row-text"><a href="https://www.web.nhk/tv/pl/series-tep-6XRZNGV18W/ep/3PYV9L14LP" target="_blank" rel="noopener">NHK Eテレ「科学の扉、開けちゃいました。～理系東大生のステキな好奇心～」</a><span class="row-sub">2024年12月4日（再放送：2024年12月28日、2025年1月11日、2025年8月1日、2025年9月10日・16日、2026年6月27日、2026年7月2日）</span></span></li><li><span class="row-year">2024</span><span class="row-text"><a href="https://distance.media/article/20241107000347/" target="_blank" rel="noopener">Distance Media「〈東大・渡邉英徳教授に聴く〉テクノロジーで、体験していない戦争の記憶を継承できるのか？」</a><span class="row-sub">2024年11月7日（渡邉英徳とともにインタビューを掲載）</span></span></li><li><span class="row-year">2024</span><span class="row-text"><a href="https://www.youtube.com/watch?v=VKlj_DmoIgU" target="_blank" rel="noopener">PIVOT「EXTREME SCIENCE」</a><span class="row-sub">2024年5月9日（茂木健一郎、竹下隆一郎との対談。戦災VRとうつ病治療をテーマに、渡邉英徳もアバターで出演）</span></span></li><li><span class="row-year">2024</span><span class="row-text"><a href="https://mainichi.jp/articles/20240401/ddl/k13/040/005000c" target="_blank" rel="noopener">毎日新聞 東京版「ミライ世代と平和を考える 戦中写真 東大生、最新技術で紹介／東京」</a><span class="row-sub">2024年4月1日</span></span></li><li><span class="row-year">2023</span><span class="row-text"><a href="https://news.web.nhk/newsweb/na/na-k10014253521000" target="_blank" rel="noopener">NHK「ニュースLIVE！ゆう5時」</a><span class="row-sub">2023年11月6日（出演）</span></span></li><li><span class="row-year">2023</span><span class="row-text">NHKスペシャル「Z世代と&quot;戦争&quot;」<span class="row-sub">2023年8月15日（渡邉英徳とともに出演）</span></span></li></ul>
-  </div>
-
-  <div class="work-section">
-    <h2>論文・発表</h2>
-    <ul class="row-list"><li><span class="row-year">2025</span><span class="row-text">国際シンポジウム「Beyond the Headlines」パネル「戦災とデジタルアーカイブ」登壇（東京大学 情報学環・福武ホール）</span></li><li><span class="row-year">2023</span><span class="row-text">小松尚平, 渡邉英徳「3D Tilesを用いた戦災VRシステムの開発」第28回日本バーチャルリアリティ学会大会論文集, 2D2-07（口頭発表）</span></li></ul>
-  </div>
-
-  <div class="work-section">
-    <h2>技術</h2>
-    <div class="tech-tags">
-      <span class="tech-tag">Unity</span>
-      <span class="tech-tag">3D Tiles</span>
-      <span class="tech-tag">Cesium for Unity</span>
-      <span class="tech-tag">3D Gaussian Splatting</span>
-      <span class="tech-tag">Digital Archive</span>
-      <span class="tech-tag">VR Interaction Design</span>
+<section id="process">
+  <div class="wrap sec">
+    <div class="sec-head"><h2 class="sec-title">制作工程</h2></div>
+    <div class="sec-body">
+        <ol class="steps">
+          <li><span class="row-year">1</span><div><h3>映像から3D空間へ</h3><p>アルジャジーラとの共同開発（東京大学大学院情報学環 メディア・コンテンツ総合研究機構とアルジャジーラ・メディア・ネットワークのMOUに基づく。2024年9月から開発責任者を担当）では、数秒の報道映像から3D Gaussian Splattingで空間を生成し、映像に映っていない建物の奥まで歩いて入れるようにしています。</p></div></li>
+          <li><span class="row-year">2</span><div><h3>複数人で同じ場所へ</h3><p>3D Tiles／Cesium for Unityで地図上に配置した空間に、複数人がアバターで集まれるようにしています。</p></div></li>
+        </ol>
+        <p>来場者のアバターで古写真の中を歩く体験は、<a href="/oldphotovr/">古写真VR（アバター・フレーム）</a>として別にまとめています。</p>
+        <figure class="fig"><img src="/wardamagevr/img/footage-to-3dgs.jpg" width="1400" height="312" style="--ar:4.487;--w:1400px" alt="報道映像（左）と、3D Gaussian Splattingで生成した空間（右）" loading="lazy"><figcaption>報道映像（左）と、3D Gaussian Splattingで生成した空間（右）<span class="credit">Original footage provided by Al Jazeera</span></figcaption></figure>
+        <figure class="fig"><img src="/wardamagevr/img/metaverse-award.jpg" width="800" height="533" style="--ar:1.501;--w:800px" alt="JAPAN Metaverse Awards 2025（ベストプロトタイプ賞）" loading="lazy"><figcaption>JAPAN Metaverse Awards 2025（ベストプロトタイプ賞）</figcaption></figure>
     </div>
   </div>
+</section>
 
-</div>
-
-<div class="related-section">
-  <h2>関連プロジェクト</h2>
-  <div class="related-grid">
-    <a href="../oldphotovr/" class="related-card">
-      <h3>古写真VR（アバター・フレーム）</h3>
-      <p>来場者のアバターで、古写真・戦中写真や映画の場面の中に入り込む体験。</p>
-    </a>
-    <a href="../#work-minato" class="related-card">
-      <h3>港区 平和都市宣言40周年</h3>
-      <p>記念ロゴ・映像の制作と、港区平和青年団の講座での戦災VRの講義。</p>
-    </a>
-    <a href="../#work-gdp-map" class="related-card">
-      <h3>核兵器GDPリスクマップ</h3>
-      <p>都市と供給網のつながりをたどる可視化。渡邉英徳研究室の協力。</p>
-    </a>
-    <a href="../vrdtx/" class="related-card">
-      <h3>うつ病向けVRデジタル療法</h3>
-      <p>株式会社BiPSEEで研究開発を統括しているVRデジタル療法。</p>
-    </a>
+<section id="exhibitions">
+  <div class="wrap sec">
+    <div class="sec-head"><h2 class="sec-title">展示</h2></div>
+    <div class="sec-body">
+        <ul class="row-list">
+          <li><span class="row-year">2026</span><span class="row-text">NPT再検討会議に合わせた展示（日本生協連・東京大学大学院 渡邉英徳研究室）<span class="row-sub">ミレニアムヒルトン・ニューヨーク・ワン UN プラザ</span></span></li>
+          <li><span class="row-year">2026</span><span class="row-text">ミライの平和活動展 in 長崎 〜テクノロジーでつながる世界〜<span class="row-sub">長崎原爆資料館・ベネックス長崎ブリックホール</span></span></li>
+          <li><span class="row-year">2025</span><span class="row-text">特別展「つなぐ、つながる」（渡邉英徳研究室）<span class="row-sub">大阪・関西万博 国際連合パビリオン</span></span></li>
+          <li><span class="row-year">2025</span><span class="row-text">ミライの平和活動展 in 長崎 〜テクノロジーでつながる世界〜<span class="row-sub">長崎原爆資料館</span></span></li>
+          <li><span class="row-year">2024</span><span class="row-text">ミライの平和活動展 in 長崎 〜テクノロジーでつながる世界〜<span class="row-sub">長崎市役所</span></span></li>
+          <li><span class="row-year">2023–24</span><span class="row-text">東京都現代美術館「MOTアニュアル extra」（日テレイマジナリウムアワード2023 XR部門大賞受賞作として）<span class="row-sub">東京都現代美術館</span></span></li>
+          <li><span class="row-year">2023</span><span class="row-text">ミライの平和活動展〜テクノロジーでつながる世界〜<span class="row-sub">広島テレビ本社</span></span></li>
+          <li><span class="row-year">2023</span><span class="row-text">IVS2023 Kyoto<span class="row-sub">みやこめっせ京都</span></span></li>
+        </ul>
+    </div>
   </div>
-</div>
+</section>
 
-<footer>
-  <p>&copy; 2026 Shohei Komatsu</p>
-  <p><a href="../">Shohei Komatsu Portfolio</a></p>
+<section id="awards">
+  <div class="wrap sec">
+    <div class="sec-head"><h2 class="sec-title">受賞</h2></div>
+    <div class="sec-body">
+        <ul class="row-list">
+          <li><span class="row-year">2025</span><span class="row-text"><a href="https://www.iii.u-tokyo.ac.jp/news/2025111723728" target="_blank" rel="noopener">JAPAN Metaverse Awards 2025 ベストプロトタイプ賞</a>（平和構築メタバース 戦災VR）<span class="row-sub">2025年10月8日、第5回 XR・メタバース総合展【秋】（幕張メッセ）</span></span></li>
+          <li><span class="row-year">2023</span><span class="row-text"><a href="https://www.iii.u-tokyo.ac.jp/news/2023120819891" target="_blank" rel="noopener">日テレイマジナリウムアワード2023 XR部門大賞</a></span></li>
+        </ul>
+    </div>
+  </div>
+</section>
+
+<section id="media">
+  <div class="wrap sec">
+    <div class="sec-head"><h2 class="sec-title">メディア</h2></div>
+    <div class="sec-body">
+        <ul class="row-list">
+          <li><span class="row-year">2026</span><span class="row-text"><a href="https://www.yomiuri.co.jp/local/kansai/news/20260831-GYO1T00021/" target="_blank" rel="noopener">読売新聞「原爆投下後のヒロシマを歩き回るアバターを開発…VR技術者が〈平和や被爆の実相を伝えるために〉できること」</a><span class="row-sub">特集「戦後81年」, 2026年8月31日</span></span></li>
+          <li><span class="row-year">2025–26</span><span class="row-text">港区「みなとNEWS」（港区平和青年団の講座での戦災VRの講義）</span></li>
+          <li><span class="row-year">2024</span><span class="row-text"><a href="https://www.web.nhk/tv/pl/series-tep-6XRZNGV18W/ep/3PYV9L14LP" target="_blank" rel="noopener">NHK Eテレ「科学の扉、開けちゃいました。～理系東大生のステキな好奇心～」</a><span class="row-sub">2024年12月4日（再放送：2024年12月28日、2025年1月11日、2025年8月1日、2025年9月10日・16日、2026年6月27日、2026年7月2日）</span></span></li>
+          <li><span class="row-year">2024</span><span class="row-text"><a href="https://distance.media/article/20241107000347/" target="_blank" rel="noopener">Distance Media「〈東大・渡邉英徳教授に聴く〉テクノロジーで、体験していない戦争の記憶を継承できるのか？」</a><span class="row-sub">2024年11月7日（渡邉英徳とともにインタビューを掲載）</span></span></li>
+          <li><span class="row-year">2024</span><span class="row-text"><a href="https://www.youtube.com/watch?v=VKlj_DmoIgU" target="_blank" rel="noopener">PIVOT「EXTREME SCIENCE」</a><span class="row-sub">2024年5月9日（茂木健一郎、竹下隆一郎との対談。戦災VRとうつ病治療をテーマに、渡邉英徳もアバターで出演）</span></span></li>
+          <li><span class="row-year">2024</span><span class="row-text"><a href="https://mainichi.jp/articles/20240401/ddl/k13/040/005000c" target="_blank" rel="noopener">毎日新聞 東京版「ミライ世代と平和を考える 戦中写真 東大生、最新技術で紹介／東京」</a><span class="row-sub">2024年4月1日</span></span></li>
+          <li><span class="row-year">2023</span><span class="row-text"><a href="https://news.web.nhk/newsweb/na/na-k10014253521000" target="_blank" rel="noopener">NHK「ニュースLIVE！ゆう5時」</a><span class="row-sub">2023年11月6日（出演）</span></span></li>
+          <li><span class="row-year">2023</span><span class="row-text">NHKスペシャル「Z世代と&quot;戦争&quot;」<span class="row-sub">2023年8月15日（渡邉英徳とともに出演）</span></span></li>
+        </ul>
+    </div>
+  </div>
+</section>
+
+<section id="papers">
+  <div class="wrap sec">
+    <div class="sec-head"><h2 class="sec-title">論文・発表</h2></div>
+    <div class="sec-body">
+        <ul class="row-list">
+          <li><span class="row-year">2025</span><span class="row-text">国際シンポジウム「Beyond the Headlines」パネル「戦災とデジタルアーカイブ」登壇（東京大学 情報学環・福武ホール）</span></li>
+          <li><span class="row-year">2023</span><span class="row-text">小松尚平, 渡邉英徳「3D Tilesを用いた戦災VRシステムの開発」第28回日本バーチャルリアリティ学会大会論文集, 2D2-07（口頭発表）</span></li>
+        </ul>
+    </div>
+  </div>
+</section>
+
+<section id="technology">
+  <div class="wrap sec">
+    <div class="sec-head"><h2 class="sec-title">技術</h2></div>
+    <div class="sec-body">
+        <ul class="keywords" lang="en"><li>Unity</li><li>3D Tiles</li><li>Cesium for Unity</li><li>3D Gaussian Splatting</li><li>Digital Archive</li><li>VR Interaction Design</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="related">
+  <div class="wrap sec">
+    <div class="sec-head"><h2 class="sec-title">関連プロジェクト</h2></div>
+    <div class="sec-body">
+        <div class="themes">
+          <div class="theme"><h3><a href="/oldphotovr/">古写真VR（アバター・フレーム）</a></h3><p>来場者のアバターで、古写真・戦中写真や映画の場面の中に入り込む体験。</p></div>
+          <div class="theme"><h3><a href="/#work-minato">港区 平和都市宣言40周年</a></h3><p>記念ロゴ・映像の制作と、港区平和青年団の講座での戦災VRの講義。</p></div>
+          <div class="theme"><h3><a href="/#work-gdp-map">核兵器GDPリスクマップ</a></h3><p>都市と供給網のつながりをたどる可視化。渡邉英徳研究室の協力。</p></div>
+          <div class="theme"><h3><a href="/vrdtx/">うつ病向けVRデジタル療法</a></h3><p>株式会社BiPSEEで研究開発を統括しているVRデジタル療法。</p></div>
+        </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<p class="tategaki">研究とテクノロジーの間で</p>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>&copy; 2026 Shohei Komatsu</p>
+    <p><a href="/">Shohei Komatsu Portfolio</a></p>
+  </div>
 </footer>
-
-<script>
-(function(){
-  const els=document.querySelectorAll('.work-section');
-  const io=new IntersectionObserver(entries=>{
-    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})
-  },{threshold:.08,rootMargin:'0px 0px -60px 0px'});
-  els.forEach(el=>io.observe(el));
-})();
-
-// ===== GEOMETRIC MOTION ANIMATION =====
-(function(){
-  const canvas=document.getElementById('geo-canvas');
-  const ctx=canvas.getContext('2d');
-  let w,h;
-  function resize(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight}
-  window.addEventListener('resize',resize);resize();
-
-  const palette=[
-    {r:140,g:94,b:60,a:.06},{r:90,g:110,b:130,a:.05},
-    {r:120,g:140,b:100,a:.04},{r:160,g:120,b:80,a:.05},{r:100,g:90,b:120,a:.04}
-  ];
-
-  class Geo{
-    constructor(){this.reset()}
-    reset(){
-      this.x=Math.random()*w;this.y=Math.random()*h*2;this.size=Math.random()*18+6;
-      this.sides=Math.floor(Math.random()*3)+3;this.rot=Math.random()*Math.PI*2;
-      this.rotV=(Math.random()-.5)*.003;this.vy=-(Math.random()*.08+.02);
-      this.col=palette[Math.floor(Math.random()*palette.length)];
-      this.phase=Math.random()*Math.PI*2;this.filled=Math.random()>.7;
-      this.lineW=Math.random()>.5?1:.6;
-    }
-    update(t){
-      this.rot+=this.rotV;this.y+=this.vy;
-      this.x+=Math.sin(t*.0003+this.phase)*.15;
-      if(this.y<-this.size*3){this.y=h+this.size*3+Math.random()*200;this.x=Math.random()*w}
-    }
-    draw(){
-      ctx.save();ctx.translate(this.x,this.y-window.scrollY*.15);ctx.rotate(this.rot);
-      ctx.beginPath();
-      for(let i=0;i<this.sides;i++){
-        const a=(Math.PI*2/this.sides)*i-Math.PI/2;
-        const px=Math.cos(a)*this.size,py=Math.sin(a)*this.size;
-        i===0?ctx.moveTo(px,py):ctx.lineTo(px,py);
-      }
-      ctx.closePath();const{r,g,b,a}=this.col;
-      if(this.filled){ctx.fillStyle=`rgba(${r},${g},${b},${a*.5})`;ctx.fill()}
-      ctx.strokeStyle=`rgba(${r},${g},${b},${a*1.5})`;ctx.lineWidth=this.lineW;ctx.stroke();
-      ctx.restore();
-    }
-  }
-
-  const geos=[];for(let i=0;i<30;i++)geos.push(new Geo());
-  const dots=[];
-  for(let i=0;i<40;i++){
-    dots.push({x:Math.random()*w,y:Math.random()*h*2,r:Math.random()*2+.5,
-      vy:-(Math.random()*.04+.01),col:palette[Math.floor(Math.random()*palette.length)],
-      phase:Math.random()*Math.PI*2});
-  }
-
-  let t=0;
-  function animate(){
-    t++;ctx.clearRect(0,0,w,h);
-    for(let i=0;i<geos.length;i++){
-      for(let j=i+1;j<geos.length;j++){
-        const ax=geos[i].x,ay=geos[i].y-window.scrollY*.15;
-        const bx=geos[j].x,by=geos[j].y-window.scrollY*.15;
-        const dx=ax-bx,dy=ay-by,dist=Math.sqrt(dx*dx+dy*dy);
-        if(dist<180){ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);
-          ctx.strokeStyle=`rgba(140,120,100,${.025*(1-dist/180)})`;ctx.lineWidth=.4;ctx.stroke()}
-      }
-    }
-    geos.forEach(g=>{g.update(t);g.draw()});
-    dots.forEach(d=>{
-      d.y+=d.vy;d.x+=Math.sin(t*.0006+d.phase)*.08;
-      if(d.y<-10){d.y=h+10;d.x=Math.random()*w}
-      const{r,g,b,a}=d.col;ctx.beginPath();
-      ctx.arc(d.x,d.y-window.scrollY*.08,d.r,0,Math.PI*2);
-      ctx.fillStyle=`rgba(${r},${g},${b},${a*1.5})`;ctx.fill();
-    });
-    requestAnimationFrame(animate);
-  }
-  animate();
-})();
-</script>
-<script>
-(function(){
-  const lens=document.getElementById('cursorLens');
-  if(!lens||!matchMedia('(hover:hover)').matches)return;
-  let mx=0,my=0,lx=0,ly=0;
-  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;
-    if(!lens.classList.contains('active'))lens.classList.add('active')});
-  document.addEventListener('mouseleave',()=>lens.classList.remove('active'));
-  document.querySelectorAll('a,button,.btn,.related-card').forEach(el=>{
-    el.addEventListener('mouseenter',()=>lens.classList.add('on-btn'));
-    el.addEventListener('mouseleave',()=>lens.classList.remove('on-btn'));
-  });
-  (function raf(){
-    lx+=(mx-lx)*.15;ly+=(my-ly)*.15;
-    lens.style.left=lx+'px';lens.style.top=ly+'px';
-    requestAnimationFrame(raf);
-  })();
-})();
-</script>
 </body>
 </html>

@@ -1,0 +1,43 @@
+# 小松尚平 / Shohei Komatsu
+
+> 小松尚平（VR研究者・デザインエンジニア）。東京大学大学院 情報学環 特任研究員。医療・メンタルヘルス、戦災・デジタルアーカイブの研究開発と、デザインの実践・教育に取り組んでいます。
+>
+> Shohei Komatsu is a VR researcher and design engineer, and a Project Researcher at the Interfaculty Initiative in Information Studies, The University of Tokyo. Research and development in healthcare, mental health, war damage and digital archives, along with design practice and education.
+
+- 肩書き: VR研究者、デザインエンジニア、東京大学大学院 情報学環 特任研究員、高知大学医学部 特任講師、株式会社BiPSEE 取締役CPO、一般社団法人デザインシップ 理事、一般社団法人OMNI TOKYO 理事
+- Titles: VR Researcher; Design Engineer; Project Researcher, Interfaculty Initiative in Information Studies, The University of Tokyo; Project Lecturer, Kochi Medical School, Kochi University; Director and CPO, BiPSEE Inc.; Board Member, Designship; Board Member, OMNI TOKYO
+- 受賞: JAPAN Metaverse Awards 2025 ベストプロトタイプ賞、日テレイマジナリウムアワード 2023 XR部門 大賞、東京大学附属図書館 デジタル図書館コンペティション「東大図書館をデザインせよ！Next Library Challenge 2030」健闘賞
+- 取材、登壇、研究の相談: https://x.com/komanbe の DM
+- 最終更新: 2026-12-31
+
+## ページ / Pages
+
+- [小松尚平（日本語）](https://komanbe.com/): プロフィール、研究テーマ、研究業績、プロジェクト、経歴、受賞、委員、メディア
+- [Shohei Komatsu (English)](https://komanbe.com/en/): profile, research themes, achievements, projects, career, awards, committees and media
+- [うつ病向けVRデジタル療法](https://komanbe.com/vrdtx/): 反すうに焦点を当てた認知行動療法を、VRゴーグルとスマートフォンアプリで自宅で続けられるよう設計した、うつ病向けのVRデジタル療法。プログラム医療機器として開発中。株式会社BiPSEE・高知大学医学部。
+- [VR Digital Therapeutics for Depression](https://komanbe.com/en/vrdtx/): A VR digital therapeutic for depression, designed so that patients can continue rumination-focused cognitive behavioral therapy at home with a VR headset and a smartphone app. In development as software as a medical device by BiPSEE Inc. and Kochi Medical School.
+- [戦災VR](https://komanbe.com/wardamagevr/): 戦災の写真や3Dデータ、報道映像から生成した空間を地図上に配置し、VRで複数人が同じ場所に集まって体験できるシステム。東京大学大学院 渡邉英徳研究室。
+- [古写真VR アバター・フレーム](https://komanbe.com/oldphotovr/): AVATARIUM（株式会社POCKET RD）で3Dスキャンした来場者のアバターで、古写真・戦中写真や映画の場面の中に入り込む体験。東京大学大学院 渡邉英徳研究室・株式会社POCKET RD。
+
+## 査読付きの論文 / Peer-reviewed papers
+
+- [実店舗におけるフィジカル・デジタルアセット連動技術「XRT」の購買体験および所有価値への影響](https://doi.org/10.18974/tvrsj.31.2_157): 赤木謙太, 小松尚平, 鳴海拓志. 日本バーチャルリアリティ学会論文誌, Vol.31, No.2, pp.157-160, 2026年6月
+- [Statement on use of generative artificial intelligence by adolescents](https://doi.org/10.1016/j.ajp.2024.103947): Asuka Sakuraya, Masayo Matsumura, Shohei Komatsu, Kotaro Imamura, Mako Iida, Norito Kawakami. Asian Journal of Psychiatry, Vol.94, 103947, 2024年4月
+- Latent Profiles of Avatar-Mediated Streaming and Mental Health in VTubers: A Four-Profile Typology: Akimi Oyanagi, Shohei Komatsu, Michitaka Hirose. HCII 2026: 28th International Conference on Human-Computer Interaction, Montreal, 2026年7月
+- [Behavioral Markers of Sustained Viewing in VR Museum Exploration: Head Stability, Gaze Dynamics, and Pupillary Response](https://doi.org/10.1145/3797246.3803054): Kosuke Shimizu (equal contribution), Shohei Komatsu (equal contribution), Hidenori Watanave. Proceedings of the 2026 Symposium on Eye Tracking Research and Applications (ETRA '26), Short Papers, pp.1-6, Marrakech, 2026年6月
+- [Detecting Cross-Area Concept Links in HCI Using Persistent Homology](https://doi.org/10.1145/3772363.3798751): Kosuke Shimizu, Shohei Komatsu, Kazuhiro Hayashi, Keiichi Zempo. Extended Abstracts of the 2026 CHI Conference on Human Factors in Computing Systems, 2026年4月
+- [Face Morphing as a Bridge from Self-Salience to Historical Understanding: A Pilot with Adolescents Viewing a Nagasaki Atomic Bomb Film](https://doi.org/10.20668/adadapic.2025.0_CP0201): Shohei Komatsu (equal contribution), Kosuke Shimizu (equal contribution), Hidenori Watanave. 23rd International Conference of Asia Digital Art and Design Association (ADADA+CUMULUS 2025), Poster Session, pp.CP0201-CP0203, Tokyo, 2025年12月
+- [The Effect of an Avatar on Gaze Guidance: An Eye-Tracking Study of Historical Photograph Appreciation](https://doi.org/10.1145/3765766.3765857): Shohei Komatsu, Kosuke Shimizu, Hidenori Watanave. Proceedings of the 13th International Conference on Human-Agent Interaction (HAI '25), Poster Session, pp.524-526, Yokohama, 2025年11月
+- [Floating Captions: Eyetracking-based Context-aware Captioning System for Immersive VR Contents](https://doi.org/10.1145/3715669.3726816): Kosuke Shimizu (equal contribution), Shohei Komatsu (equal contribution), Hidenori Watanave. Proceedings of the 2025 Symposium on Eye Tracking Research and Applications (ETRA '25), Late-Breaking Work, pp.1-3, Tokyo, 2025年5月
+- Gamifying Educational Syllabus Using Bottom-up Exploring Goal Approach: A Prototype System: Takehiko Yamaguchi, Paul Richard, Loïcia Hupon, Shohei Komatsu, Valérie Billaudeau. 2014 International Workshop on Advanced Image Technology (IWAIT 2014), Bangkok, 2014年1月
+
+## 外部のプロフィール / Profiles
+
+- [X](https://x.com/komanbe)
+- [LinkedIn](https://www.linkedin.com/in/komanbe/)
+- [researchmap](https://researchmap.jp/komanbe)
+- [Google Scholar](https://scholar.google.com/citations?user=v5U4ES4AAAAJ)
+- [Instagram](https://www.instagram.com/komanbe/)
+- [Facebook](https://www.facebook.com/komanbe/)
+- [note](https://note.com/komanbe430)
+- [Threads](https://www.threads.com/@komanbe)

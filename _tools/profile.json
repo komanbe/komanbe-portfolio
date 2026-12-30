@@ -1,0 +1,45 @@
+{
+  "name": {"ja": "小松尚平", "en": "Shohei Komatsu"},
+  "alternateName": {"ja": ["Shohei Komatsu", "Komanbe"], "en": ["小松尚平", "Komanbe"]},
+  "jobTitle": [
+    {"ja": "VR研究者", "en": "VR Researcher"},
+    {"ja": "デザインエンジニア", "en": "Design Engineer"},
+    {"ja": "東京大学大学院 情報学環 特任研究員", "en": "Project Researcher, Interfaculty Initiative in Information Studies, The University of Tokyo"},
+    {"ja": "高知大学医学部 特任講師", "en": "Project Lecturer, Kochi Medical School, Kochi University"},
+    {"ja": "株式会社BiPSEE 取締役CPO", "en": "Director and CPO, BiPSEE Inc."},
+    {"ja": "一般社団法人デザインシップ 理事", "en": "Board Member, Designship"},
+    {"ja": "一般社団法人OMNI TOKYO 理事", "en": "Board Member, OMNI TOKYO"}
+  ],
+  "affiliation": [
+    {"ja": "東京大学", "en": "The University of Tokyo"},
+    {"ja": "高知大学医学部", "en": "Kochi Medical School, Kochi University"},
+    {"ja": "株式会社BiPSEE", "en": "BiPSEE Inc."},
+    {"ja": "一般社団法人デザインシップ", "en": "Designship"},
+    {"ja": "一般社団法人OMNI TOKYO", "en": "OMNI TOKYO"}
+  ],
+  "alumniOf": [
+    {"ja": "東京理科大学", "en": "Tokyo University of Science"}
+  ],
+  "award": [
+    {"ja": "JAPAN Metaverse Awards 2025 ベストプロトタイプ賞", "en": "JAPAN Metaverse Awards 2025 — Best Prototype Award"},
+    {"ja": "日テレイマジナリウムアワード 2023 XR部門 大賞", "en": "NTV Imaginarium Award 2023 — XR Grand Prize"},
+    {"ja": "東京大学附属図書館 デジタル図書館コンペティション「東大図書館をデザインせよ！Next Library Challenge 2030」健闘賞", "en": "Honorable Mention, Digital Library Competition \"Design the UTokyo Library! Next Library Challenge 2030\" (The University of Tokyo Library System)"}
+  ],
+  "knowsAbout": ["Virtual Reality", "Eye Tracking", "Digital Archives", "War Damage VR", "Digital Mental Health", "VR Digital Therapeutics", "Design Engineering", "Design Education", "Information Design", "XR Experience Design"],
+  "sameAs": [
+    "https://x.com/komanbe",
+    "https://www.linkedin.com/in/komanbe/",
+    "https://researchmap.jp/komanbe",
+    "https://scholar.google.com/citations?user=v5U4ES4AAAAJ",
+    "https://www.instagram.com/komanbe/",
+    "https://www.facebook.com/komanbe/",
+    "https://note.com/komanbe430",
+    "https://www.threads.com/@komanbe"
+  ],
+  "pages": [
+    {"path": "/", "created": "2026-03-26", "en": true},
+    {"path": "/vrdtx/", "created": "2026-10-27", "en": true},
+    {"path": "/wardamagevr/", "created": "2026-03-26"},
+    {"path": "/oldphotovr/", "created": "2026-10-23"}
+  ]
+}
