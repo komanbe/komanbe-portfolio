@@ -7,11 +7,12 @@ const $=(s,p)=>(p||document).querySelector(s);
 const $$=(s,p)=>[...(p||document).querySelectorAll(s)];
 const isEn=()=>root.lang==='en';
 
-/* Safari では、CSS が届く前にこのファイルが動くことがある。書体の CSS だけが残っていても、どの CSS も効いていない。
-   大きさと位置を測って使うので、全部の CSS が届いてから始める。届かないときも、読み込みの終わりには始める */
+/* Safari では、CSS が届く前にこのファイルが動くことがある。画面に使う CSS が1つでも残っていると、どの CSS も効いていない。
+   大きさと位置を測って使うので、全部の CSS が届いてから始める。届かないときも、読み込みの終わりには始める。
+   書体の一覧だけは待たない。大きくて遅いので、HTML で media="print" にして、届いてから画面に効かせている */
 const parsed=new Promise(done=>document.addEventListener('DOMContentLoaded',done,{once:true}));
 const loaded=new Promise(done=>addEventListener('load',done,{once:true}));
-const styled=$$('link[rel=stylesheet]').filter(link=>!link.sheet).map(link=>new Promise(done=>{link.onload=link.onerror=done}));
+const styled=$$('link[rel=stylesheet]').filter(link=>!link.sheet&&link.media!=='print').map(link=>new Promise(done=>{link.onload=link.onerror=done}));
 Promise.race([loaded,Promise.all(styled)]).then(start);
 
 function start(){
@@ -19,20 +20,8 @@ function start(){
 // 開いた直後は目的の場所へすぐ着き、そのあとの移動だけをなめらかにする
 loaded.then(()=>setTimeout(()=>root.classList.add('ready'),600));
 
-/* ===== 時刻で変わる色。地と線が一日かけて少しずつ変わる ===== */
-function dayColors(){
-  const d=new Date(), t=(d.getHours()*60+d.getMinutes())/1440;
-  const hue=Math.round(200+t*40), sat=Math.round(15+Math.sin(t*Math.PI*2)*10), noon=Math.sin(t*Math.PI);
-  return {bg:`hsl(${hue},${sat}%,${Math.round(96-noon*4)}%)`,
-    border:`hsl(${hue},${Math.round(sat*.6)}%,${Math.round(84-noon*3)}%)`};
-}
-function paint(){
-  const c=dayColors();
-  root.style.setProperty('--bg',c.bg);
-  root.style.setProperty('--border',c.border);
-}
-paint();
-setInterval(paint,60000);
+/* ===== 時刻で変わる色。地と線が一日かけて少しずつ変わる。最初の色は、HTML の先頭で描く前に決めている ===== */
+if(window.paintDay)setInterval(paintDay,60000);
 
 /* ===== ナビ。下へ動かすと隠れ、上へ戻すと出る ===== */
 const nav=$('.nav'), menu=$('.nav-menu'), mobile=$('.nav-mobile');
@@ -79,6 +68,7 @@ function jumpHeights(){
 }
 jumpHeights();
 addEventListener('resize',jumpHeights);
+if(document.fonts)document.fonts.addEventListener('loadingdone',jumpHeights);
 
 /* ===== 言語の切り替え =====
    日本語は /、英語は /en/ という別々のページで、ボタンはただのリンク。

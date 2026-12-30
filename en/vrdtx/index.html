@@ -26,11 +26,22 @@
 <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+/* 時刻で変わる地と線の色。描き始めたあとで色が変わらないように、ここで先に決める */
+function paintDay(){
+  var d=new Date(), t=(d.getHours()*60+d.getMinutes())/1440, noon=Math.sin(t*Math.PI),
+      hue=Math.round(200+t*40), sat=Math.round(15+Math.sin(t*Math.PI*2)*10), to=document.documentElement.style;
+  to.setProperty('--bg','hsl('+hue+','+sat+'%,'+Math.round(96-noon*4)+'%)');
+  to.setProperty('--border','hsl('+hue+','+Math.round(sat*.6)+'%,'+Math.round(84-noon*3)+'%)');
+}
+paintDay();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;800&family=Shippori+Mincho+B1:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=e6b34aae">
-<script src="/site.js?v=ec30a724" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;800&family=Shippori+Mincho+B1:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;800&family=Shippori+Mincho+B1:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"></noscript>
+<link rel="stylesheet" href="/site.css?v=49ebad4c">
+<script src="/site.js?v=4f87b3c7" defer></script>
 </head>
 <body>
 <header class="nav">
