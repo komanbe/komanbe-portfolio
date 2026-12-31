@@ -2,11 +2,11 @@
 
    決めごと
    - 書体は3つ。Outfit は名前と数字、Zen Kaku Gothic New は本文と見出し、
-     Shippori Mincho B1 は伝えたい一文と、研究・作品の題
+     Shippori Mincho B1 は伝えたい一文と、研究・作品の題。ほかに、最初の画面の「小松 尚平」だけは筆文字の輪郭（Yuji Mai）
    - 文字の大きさは5段（13、15、20、32px と最初の一文）
    - 色は地、線、文字2色だけ。地、線、波の色は時刻で変わる（site.js）
    - 一覧はどれも「左に年か名前、右に題と説明」の同じ並び
-   - 動くのは波、レンズ、縦書き、見出しの黒い帯。動きを減らす設定では止まる */
+   - 動くのは最初の名前の画面、波、レンズ、縦書き、見出しの黒い帯。動きを減らす設定では止まる */
 
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 /* Outfit が届くまで出す書体。幅をそろえ、狭い画面で題やメニューがはみ出さないようにする */
@@ -82,6 +82,25 @@ strong{font-weight:700}
 .hero-fields b{flex:none;width:12.5rem;font-family:var(--font-display);font-size:3rem;font-weight:800;line-height:1.08;letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap}
 .hero-fields span{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--link-line);text-underline-offset:.4em}
 @media(hover:hover){.hero-fields a:hover span{text-decoration-color:var(--text)}}
+
+/* 最初に名前を出す画面。出すかどうかは index.html の頭で決める。CSS だけで2秒で消えるので、残ることはない。
+   先に文字、あとから地の順に消し、下の見出しと重なって見えないようにする */
+.splash{display:none}
+@media screen and (prefers-reduced-motion:no-preference){
+  .has-splash .splash{position:fixed;inset:0 0 auto;z-index:200;height:100vh;height:100lvh;padding-bottom:calc(100lvh - 100svh);display:grid;place-content:center;
+    background:var(--bg);transition:opacity .25s var(--ease),visibility .25s;animation:splash-out .45s 1.6s var(--ease) forwards}
+  .has-splash.splash-done .splash{opacity:0;visibility:hidden;animation:none}
+  .splash>div{display:grid;justify-items:center;animation:splash-out .2s 1.4s linear forwards}
+  .splash svg{display:block;fill:var(--text);overflow:visible;animation:splash-in .6s .05s var(--ease) backwards}
+  .splash .splash-sub{fill:var(--text-sub)}
+  .splash-name{width:min(33.25rem,87.5vw)}
+  .splash .splash-kanji{width:clamp(6.5rem,10vw,8.75rem);margin-top:2rem;animation-delay:.25s}
+  .splash .splash-role{width:13.5rem;margin-top:1.4rem;animation-delay:.45s}
+  .splash-line{width:2.5rem;height:1.5px;margin-top:1.5rem;background:var(--text);animation:splash-line .5s .6s var(--ease) backwards}
+}
+@keyframes splash-in{from{opacity:0;transform:translateY(12px)}}
+@keyframes splash-line{from{transform:scaleX(0)}}
+@keyframes splash-out{to{opacity:0;visibility:hidden}}
 
 /* 節。左に題と目次、右に中身 */
 main>section{background:var(--bg);scroll-margin-top:calc(var(--nav-h)*-1)}
