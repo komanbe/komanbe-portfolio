@@ -215,15 +215,28 @@ function keepTogether(){
 keepTogether();
 document.addEventListener('langchange',keepTogether);
 
-/* ===== 写真の並びにある動画。押すまでは写真と同じ見た目にする ===== */
+/* ===== 写真の並びにある動画。音を出さずに流し続ける =====
+   見えている間だけ動かし、説明の横のボタンで止められる。ファイルも、見えるまで読み込まない。
+   動きを減らす設定、通信量を抑える設定、自動で流せないとき（省電力の iPhone など）は、押すまで流さない */
 $$('.play').forEach(b=>{
-  const v=$('video',b.closest('figure'));
-  const rest=()=>{v.controls=false;b.hidden=false};
-  const play=()=>{v.controls=true;b.hidden=true;v.focus();v.play().catch(()=>{})};
-  rest();
-  b.addEventListener('click',play);
-  v.addEventListener('click',e=>{if(!v.controls){e.preventDefault();play()}});
-  v.addEventListener('ended',()=>{rest();v.load()});
+  // 波が毎回読んでいる still には、設定が変わった知らせが届かないことがあるので、別に持つ
+  const v=$('video',b.closest('figure')), net=navigator.connection, calm=matchMedia(still.media);
+  let on=!calm.matches&&!(net&&net.saveData), seen=false;
+  const label=()=>{b.textContent=isEn()?(on?'Pause video':'Play video'):(on?'動画を止める':'動画を再生')};
+  const run=()=>{
+    if(on&&seen)v.play().catch(e=>{if(e.name!=='AbortError'){on=false;label()}});else v.pause();
+    label();
+  };
+  const press=()=>{on=!on;if(on)seen=true;run()};
+  v.controls=false;b.hidden=false;label();
+  b.addEventListener('click',press);
+  v.addEventListener('click',press);
+  new IntersectionObserver(es=>{seen=es.pop().intersectionRatio>=.25;run()},{threshold:.25}).observe(v);
+  calm.addEventListener('change',()=>{on=!calm.matches;run()});
+  // ほかのタブや前のページから戻ったときに、止まったままにしない
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)run()});
+  addEventListener('pageshow',run);
+  document.addEventListener('langchange',label);
 });
 
 /* ===== 詳しいプロフィール ===== */
