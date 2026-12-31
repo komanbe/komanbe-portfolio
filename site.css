@@ -64,39 +64,54 @@ strong{font-weight:700}
 #vanta-bg canvas{animation:appear .8s var(--ease)}
 @keyframes appear{from{opacity:0}}
 .hero{padding-top:var(--nav-h);min-height:calc(100svh - 7rem);display:grid}
-.hero>.wrap{display:grid;grid-template-rows:1fr auto;row-gap:3.5rem;padding-block:clamp(3rem,10svh,7rem) 2.5rem}
-.hero-body{align-self:center}
+.hero>.wrap{display:grid;grid-template:". ." 2fr "lead lead" auto "cta cta" auto ". ." 3fr "list by" auto/1fr auto;padding-block:clamp(3rem,10svh,7rem) 2.5rem}
 /* 段落の pretty のままだと、Safari は幅を文に合わせた箱で1行多く折り返す */
-.hero-lead{position:relative;overflow:hidden;width:fit-content;font-family:var(--font-serif);font-size:var(--fs-hero);font-weight:600;line-height:1.45;letter-spacing:.02em;text-wrap:wrap}
+.hero-lead{grid-area:lead;position:relative;overflow:hidden;width:fit-content;font-family:var(--font-serif);font-size:var(--fs-hero);font-weight:600;line-height:1.45;letter-spacing:.02em;text-wrap:wrap}
 .hero-lead span{display:inline-block}
-.hero-who{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 1.25rem;margin-top:1.5rem;font-size:var(--fs-m);font-weight:500}
-.hero-who span:first-child{font-size:var(--fs-l);font-weight:700}
-.cta{display:inline-flex;align-items:center;margin-top:2.25rem;padding-block:.7rem;border-bottom:1px solid var(--text);font-weight:700;text-decoration:none}
+/* 名前は、スプラッシュと同じ筆の字で、右下に署名のように置く。文字としての名前は h1 に入れてあり、
+   日本語の画面では署名と同じなので、読み上げと検索のためだけに残す */
+.hero-by{grid-area:by;place-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:.6rem}
+.hero-who{font-size:var(--fs-m);font-weight:500;line-height:1.6;text-align:right}
+html[lang=ja] .hero-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* 字の高さは、いちばん高い「松」で 3.51em。上の一文の字の 84% までにして、いつも一文より小さく見せる */
+.hero-sign{display:flex;gap:.4em;font-size:min(.86rem,var(--fs-hero)*.24)}
+.hero-sign svg{display:block;height:3.64em;fill:currentColor;transform-origin:0 0}
+.hero-sign svg:nth-child(3){margin-left:.45em}
+.cta{grid-area:cta;justify-self:start;display:inline-flex;align-items:center;margin-top:2.25rem;padding-block:.7rem;border-bottom:1px solid var(--text);font-weight:700;text-decoration:none}
 .btn-line{display:inline-flex;align-items:center;margin-right:1rem}
 .btn-line::before{content:"";width:7px;height:7px;border:1.5px solid var(--text);transform:rotate(45deg)}
 .btn-line::after{content:"";width:1.25rem;height:1px;margin-left:.4rem;background:var(--text);transition:width .2s var(--ease)}
 @media(hover:hover){.cta:hover .btn-line::before{background:var(--text)}.cta:hover .btn-line::after{width:2.25rem}}
-.hero-fields{justify-self:end}
+.hero-fields{grid-area:list;place-self:end start;margin-top:3.5rem}
 /* grid で baseline にそろえると、Safari は書体が届く前の幅のまま直さず、右端がずれる */
 .hero-fields a{display:flex;align-items:baseline;column-gap:1.5rem;text-decoration:none;font-weight:500}
 .hero-fields b{flex:none;width:12.5rem;font-family:var(--font-display);font-size:3rem;font-weight:800;line-height:1.08;letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap}
 .hero-fields span{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--link-line);text-underline-offset:.4em}
 @media(hover:hover){.hero-fields a:hover span{text-decoration-color:var(--text)}}
 
-/* 最初に名前を出す画面。出すかどうかは index.html の頭で決める。CSS だけで2秒で消えるので、残ることはない。
-   先に文字、あとから地の順に消し、下の見出しと重なって見えないようにする */
+/* 最初に名前を出す画面。出すかどうかは index.html の頭で決める。CSS だけで2秒あまりで消えるので、残ることはない。
+   先に文字、あとから地の順に消し、下の見出しと重なって見えないようにする。
+   site.js が間に合えば、名前は消さずに、左上のロゴと右下の署名の場所へ動かす（splash-fly） */
 .splash{display:none}
 @media screen and (prefers-reduced-motion:no-preference){
   .has-splash .splash{position:fixed;inset:0 0 auto;z-index:200;height:100vh;height:100lvh;padding-bottom:calc(100lvh - 100svh);display:grid;place-content:center;
-    background:var(--bg);transition:opacity .25s var(--ease),visibility .25s;animation:splash-out .45s 1.6s var(--ease) forwards}
-  .has-splash.splash-done .splash{opacity:0;visibility:hidden;animation:none}
-  .splash>div{display:grid;justify-items:center;animation:splash-out .2s 1.4s linear forwards}
-  .splash svg{display:block;fill:var(--text);overflow:visible;animation:splash-in .6s .05s var(--ease) backwards}
+    transition:opacity .25s var(--ease),visibility .25s;animation:splash-out .1s 2.15s forwards}
+  .splash::before{content:"";position:absolute;inset:0;background:var(--bg);animation:splash-out .4s 1.8s var(--ease) forwards}
+  .splash>div{position:relative;display:grid;justify-items:center}
+  .splash svg{display:block;fill:var(--text);overflow:visible;transform-origin:0 0;animation:splash-in .6s .05s var(--ease) backwards,splash-out .2s 1.4s linear forwards}
   .splash .splash-sub{fill:var(--text-sub)}
   .splash-name{width:min(33.25rem,87.5vw)}
-  .splash .splash-kanji{width:clamp(6.5rem,10vw,8.75rem);margin-top:2rem;animation-delay:.25s}
-  .splash .splash-role{width:13.5rem;margin-top:1.4rem;animation-delay:.45s}
-  .splash-line{width:2.5rem;height:1.5px;margin-top:1.5rem;background:var(--text);animation:splash-line .5s .6s var(--ease) backwards}
+  .splash .splash-kanji{width:clamp(6.5rem,10vw,8.75rem);margin-top:2rem;animation-delay:.25s,1.4s}
+  .splash .splash-role{width:13.5rem;margin-top:1.4rem;animation-delay:.45s,1.4s}
+  .splash-line{width:2.5rem;height:1.5px;margin-top:1.5rem;background:var(--text);animation:splash-line .5s .6s var(--ease) backwards,splash-out .2s 1.4s linear forwards}
+  .splash-fly .splash{animation:none}
+  .splash-fly .splash-name{animation:none}
+  .splash-fly .splash-kanji,.splash-fly .nav-logo{visibility:hidden}
+  .splash-fly .hero-sign{position:relative;z-index:201}
+  .has-splash .hero-who{transition:opacity .3s var(--ease)}
+  .splash-fly .hero-who{opacity:0}
+  .has-splash.splash-done .splash{opacity:0;visibility:hidden}
+  .has-splash.splash-over .splash{display:none}
 }
 @keyframes splash-in{from{opacity:0;transform:translateY(12px)}}
 @keyframes splash-line{from{transform:scaleX(0)}}
@@ -288,6 +303,9 @@ html[lang=en] body{line-height:1.7}
 html[lang=ja] .hero-lead{margin-left:-.1em}
 html[lang=ja] .work-title{margin-left:calc(var(--lsb,.03em)*-1)}
 html[lang=en] .hero-lead{letter-spacing:-.01em;line-height:1.25}
+/* 英語の手紙と同じように、署名の下に名前と肩書を書く */
+html[lang=en] .hero-by{flex-direction:column-reverse}
+html[lang=en] .hero-name{display:block;font-size:var(--fs-l);font-weight:700}
 html[lang=en] .sec-title{font-weight:800;letter-spacing:-.03em;line-height:1.15}
 html[lang=en] .about-catch{letter-spacing:0}
 html[lang=en] .tategaki{letter-spacing:.12em}
@@ -326,8 +344,9 @@ html[lang=en] .facts>div{grid-template-columns:5.5rem minmax(0,1fr)}
   .nav-logo{font-size:min(1.0625rem,4.4vw);padding-block:.6rem}
   :is(.lbl,.pub-more,.media-info,.row-text,.crumb,.footer,.sec-body p) a{padding-block:.3rem}
   .hero{min-height:calc(100svh - 6rem)}
-  .hero>.wrap{row-gap:2.5rem;padding-block:2.5rem 1.5rem}
-  .hero-fields{justify-self:stretch}
+  .hero>.wrap{grid-template:"." 2fr "lead" auto "cta" auto "." 3fr "list" auto "by" auto/minmax(0,1fr);padding-block:2.5rem 1.5rem}
+  .hero-fields{justify-self:stretch;margin-top:2.5rem}
+  .hero-by{gap:.4rem;margin-top:1.5rem}
   .hero-fields li{border-top:1px solid rgba(10,10,10,.22)}
   .hero-fields a{column-gap:1rem;padding-block:.7rem}
   .hero-fields b{width:8rem;font-size:var(--fs-xl)}

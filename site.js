@@ -20,6 +20,30 @@ function start(){
 // 開いた直後は目的の場所へすぐ着き、そのあとの移動だけをなめらかにする
 loaded.then(()=>setTimeout(()=>root.classList.add('ready'),600));
 
+/* ===== 最初に出る名前を、左上のロゴと右下の署名の場所へ動かす =====
+   文字が消え始めるときに動かし始める。間に合わなければ何もしない。CSS だけで消える */
+(function(){
+  const name=$('.splash-name'), from=$('.splash-kanji'), sign=$('.hero-sign'), logo=$('.nav-logo');
+  if(!name||!from||!sign||!logo||!root.classList.contains('has-splash'))return;
+  from.addEventListener('animationstart',function start(e){
+    if(e.animationName!=='splash-out')return;
+    from.removeEventListener('animationstart',start);
+    if(root.classList.contains('splash-done'))return;
+    const how={duration:750,easing:'cubic-bezier(.5,0,.1,1)',fill:'both'}, move=(dx,dy,s)=>`translate(${dx}px,${dy}px) scale(${s})`;
+    const a=from.getBoundingClientRect(), k=a.width/from.viewBox.baseVal.width, n=name.getBoundingClientRect(), l=logo.getBoundingClientRect();
+    root.classList.add('splash-fly');
+    const fly=[name.animate([{transform:'none'},{transform:move(l.left-n.left,l.top+(l.height-n.height*l.width/n.width)/2-n.top,l.width/n.width)}],how),
+      // 一字ずつ、中央に出ていた同じ字の場所と大きさから動かす。右下へ向かうので、右の字から先に出すと重ならない
+      ...[...sign.children].map((ji,i)=>{
+        const b=ji.getBoundingClientRect(), v=ji.viewBox.baseVal;
+        return ji.animate([{transform:move(a.left+v.x*k-b.left,a.top+v.y*k-b.top,v.width*k/b.width)},{transform:'none'}],{...how,delay:(3-i)*40});
+      })];
+    const end=()=>{root.classList.add('splash-over');root.classList.remove('splash-fly');fly.forEach(f=>f.cancel())};
+    Promise.all(fly.map(f=>f.finished)).then(end,()=>{});
+    ['pointerdown','keydown','scroll'].forEach(t=>addEventListener(t,end,{once:true,passive:true}));
+  });
+})();
+
 /* ===== 時刻で変わる色。地と線が一日かけて少しずつ変わる。最初の色は、HTML の先頭で描く前に決めている ===== */
 if(window.paintDay)setInterval(paintDay,60000);
 
