@@ -21,9 +21,9 @@
     {"ja": "東京理科大学", "en": "Tokyo University of Science"}
   ],
   "award": [
-    {"ja": "JAPAN Metaverse Awards 2025 ベストプロトタイプ賞", "en": "JAPAN Metaverse Awards 2025 — Best Prototype Award"},
-    {"ja": "日テレイマジナリウムアワード 2023 XR部門 大賞", "en": "NTV Imaginarium Award 2023 — XR Grand Prize"},
-    {"ja": "東京大学附属図書館 デジタル図書館コンペティション「東大図書館をデザインせよ！Next Library Challenge 2030」健闘賞", "en": "Honorable Mention, Digital Library Competition \"Design the UTokyo Library! Next Library Challenge 2030\" (The University of Tokyo Library System)"}
+    {"ja": "JAPAN Metaverse Awards 2025 ベストプロトタイプ賞", "en": "JAPAN Metaverse Awards 2025, Best Prototype Award"},
+    {"ja": "日テレイマジナリウムアワード 2023 XR部門 大賞", "en": "NTV Imaginarium Award 2023, XR Grand Prize"},
+    {"ja": "東京大学附属図書館 デジタル図書館コンペティション「東大図書館をデザインせよ！Next Library Challenge 2030」健闘賞", "en": "Honorable Mention, Digital Library Competition “Design the UTokyo Library! Next Library Challenge 2030” (The University of Tokyo Library System)"}
   ],
   "knowsAbout": ["Virtual Reality", "Eye Tracking", "Digital Archives", "War Damage VR", "Digital Mental Health", "VR Digital Therapeutics", "Design Engineering", "Design Education", "Information Design", "XR Experience Design"],
   "sameAs": [

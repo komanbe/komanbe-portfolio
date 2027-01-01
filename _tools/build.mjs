@@ -51,7 +51,7 @@ function toEnglish(html,url){
     const en=attr(a,'data-en'), next=swapAttrs(a);
     if(en===null){
       // 英訳のない日本語（論文や行事の正式な題など）には、日本語だと印を付ける
-      if(/class="(pub-authors|pub-title|pub-venue)"/.test(a)||name==='p'&&html.lastIndexOf('<dialog',m.index)>html.lastIndexOf('</dialog>',m.index)){
+      if(/class="(pub-authors|pub-title|pub-note|pub-venue)"/.test(a)||name==='p'&&html.lastIndexOf('<dialog',m.index)>html.lastIndexOf('</dialog>',m.index)){
         const [s]=endOf(html,name,OPEN.lastIndex);
         if(JA.test(html.slice(OPEN.lastIndex,s))){out+=html.slice(pos,m.index)+`<${name}${next} lang="ja">`;pos=OPEN.lastIndex;continue}
       }
@@ -133,7 +133,7 @@ files['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
 const part=id=>{const i=top.indexOf(`id="${id}"`);return top.slice(i,top.indexOf('<div class="cat"',i))};
 const papers=['pub-journal','pub-intl'].flatMap(id=>[...part(id).matchAll(/<div class="pub-item">([^]*?)<\/div><\/div>/g)].map(m=>{
   const g=c=>{const x=m[1].match(new RegExp(`<span class="${c}"[^>]*>(.*?)</span>`));return x?plain(x[1]).replace(/ ,/g,','):''};
-  const link=m[1].match(/<a [^>]*href="(https:\/\/doi\.org[^"]*)"/), t=g('pub-title').replace(/^["「]|["」]$/g,'');
+  const link=m[1].match(/<a [^>]*href="(https:\/\/doi\.org[^"]*)"/), t=g('pub-title').replace(/^["“「]|["”」]$/g,'');
   return `- ${link?`[${t}](${link[1]})`:t}: ${g('pub-authors')}. ${g('pub-venue')}`;
 }));
 if(papers.length<5)die('論文の一覧を読み取れません');

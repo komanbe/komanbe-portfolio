@@ -47,17 +47,24 @@ strong{font-weight:700}
 
 /* ナビ */
 .nav{position:fixed;inset:0 0 auto;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);transition:transform .3s var(--ease)}
-.nav.hidden{transform:translateY(-100%)}
+/* 隠れたあとは透明にする。iPhone の Safari では、画面の上に出した分が時計の後ろに透けて見えることがある */
+.nav.hidden{transform:translateY(-100%);opacity:0;transition:transform .3s var(--ease),opacity 0s .3s}
 .nav>.wrap{height:calc(var(--nav-h) - 1px);display:flex;align-items:center;gap:1.75rem}
 .nav a{text-decoration:none}
 .nav-logo{margin-right:auto;font-family:var(--font-display);font-size:var(--fs-l);font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap}
 .nav-logo span{font-weight:400}
 .nav-links{display:flex;gap:1.75rem}
-.nav-links a,.nav-back,.lang-toggle,.nav-menu{font-weight:500;white-space:nowrap;padding-block:.625rem}
+.nav-links a,.nav-back,.lang-toggle{font-weight:500;white-space:nowrap;padding-block:.625rem}
 .nav-links a[aria-current],.nav-mobile a[aria-current]{text-decoration:underline;text-decoration-color:var(--text);text-decoration-thickness:2px;text-underline-offset:.4em}
 .lang-toggle{font-size:var(--fs-s);color:var(--text-sub)}
 .nav-menu,.nav-mobile{display:none}
-@media(hover:hover){.nav-links a:hover,.nav-back:hover,.lang-toggle:hover,.nav-menu:hover{text-decoration:underline;text-decoration-color:var(--text);text-underline-offset:.4em}}
+/* 目次を開く点3つ。押せる範囲は44px、見える点の右端は本文の右端にそろえる。開いている間は「×」になる */
+.nav-menu{width:44px;height:44px;margin:0 -12px 0 -.5rem;place-items:center}
+.nav-menu svg{width:20px;height:20px;fill:currentColor;stroke:currentColor;stroke-width:0;overflow:visible}
+.nav-menu path{display:none;stroke-width:1.75;stroke-linecap:round}
+.nav-menu[aria-expanded=true] g{display:none}
+.nav-menu[aria-expanded=true] path{display:block}
+@media(hover:hover){.nav-links a:hover,.nav-back:hover,.lang-toggle:hover{text-decoration:underline;text-decoration-color:var(--text);text-underline-offset:.4em}}
 
 /* 最初の画面 */
 #vanta-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.42}
@@ -72,16 +79,14 @@ strong{font-weight:700}
    日本語の画面では署名と同じなので、読み上げと検索のためだけに残す */
 .hero-by{grid-area:by;place-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:.6rem}
 .hero-who{font-size:var(--fs-m);font-weight:500;line-height:1.6;text-align:right}
+.hero-role{white-space:nowrap}
 html[lang=ja] .hero-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* 字の高さは、いちばん高い「松」で 3.51em。上の一文の字の 84% までにして、いつも一文より小さく見せる */
 .hero-sign{display:flex;gap:.4em;font-size:min(.86rem,var(--fs-hero)*.24)}
 .hero-sign svg{display:block;height:3.64em;fill:currentColor;transform-origin:0 0}
 .hero-sign svg:nth-child(3){margin-left:.45em}
-.cta{grid-area:cta;justify-self:start;display:inline-flex;align-items:center;margin-top:2.25rem;padding-block:.7rem;border-bottom:1px solid var(--text);font-weight:700;text-decoration:none}
-.btn-line{display:inline-flex;align-items:center;margin-right:1rem}
-.btn-line::before{content:"";width:7px;height:7px;border:1.5px solid var(--text);transform:rotate(45deg)}
-.btn-line::after{content:"";width:1.25rem;height:1px;margin-left:.4rem;background:var(--text);transition:width .2s var(--ease)}
-@media(hover:hover){.cta:hover .btn-line::before{background:var(--text)}.cta:hover .btn-line::after{width:2.25rem}}
+.cta{grid-area:cta;justify-self:start;margin-top:2.25rem;padding-block:.7rem;font-weight:700;text-decoration-color:var(--text);text-underline-offset:.4em}
+@media(hover:hover){.cta:hover{text-decoration-thickness:2px}}
 .hero-fields{grid-area:list;place-self:end start;margin-top:3.5rem}
 /* grid で baseline にそろえると、Safari は書体が届く前の幅のまま直さず、右端がずれる */
 .hero-fields a{display:flex;align-items:baseline;column-gap:1.5rem;text-decoration:none;font-weight:500}
@@ -91,13 +96,15 @@ html[lang=ja] .hero-name{position:absolute;width:1px;height:1px;overflow:hidden;
 
 /* 最初に名前を出す画面。出すかどうかは index.html の頭で決める。CSS だけで2秒あまりで消えるので、残ることはない。
    先に文字、あとから地の順に消し、下の見出しと重なって見えないようにする。
-   site.js が間に合えば、名前は消さずに、左上のロゴと右下の署名の場所へ動かす（splash-fly） */
+   site.js が間に合えば、名前は消さずに、左上のロゴと右下の署名の場所へ動かす（splash-fly）。
+   地の色は、画面に固定せず、ページの全体に敷く。iPhone の Safari は、固定した要素をアドレスバーの裏まで描かないので、
+   固定すると、その裏に写真が見えたままになる。画面に固定するのは、まん中に置く文字だけにする */
 .splash{display:none}
 @media screen and (prefers-reduced-motion:no-preference){
-  .has-splash .splash{position:fixed;inset:0 0 auto;z-index:200;height:100vh;height:100lvh;padding-bottom:calc(100lvh - 100svh);display:grid;place-content:center;
-    transition:opacity .25s var(--ease),visibility .25s;animation:splash-out .1s 2.15s forwards}
+  .has-splash body{position:relative}
+  .has-splash .splash{display:block;position:absolute;inset:0;z-index:200;transition:opacity .25s var(--ease),visibility .25s;animation:splash-out .1s 2.15s forwards}
   .splash::before{content:"";position:absolute;inset:0;background:var(--bg);animation:splash-out .4s 1.8s var(--ease) forwards}
-  .splash>div{position:relative;display:grid;justify-items:center}
+  .splash>div{position:fixed;inset:0 0 auto;height:100vh;height:100svh;display:grid;place-content:center;justify-items:center}
   .splash svg{display:block;fill:var(--text);overflow:visible;transform-origin:0 0;animation:splash-in .6s .05s var(--ease) backwards,splash-out .2s 1.4s linear forwards}
   .splash .splash-sub{fill:var(--text-sub)}
   .splash-name{width:min(33.25rem,87.5vw)}
@@ -105,6 +112,7 @@ html[lang=ja] .hero-name{position:absolute;width:1px;height:1px;overflow:hidden;
   .splash .splash-role{width:13.5rem;margin-top:1.4rem;animation-delay:.45s,1.4s}
   .splash-line{width:2.5rem;height:1.5px;margin-top:1.5rem;background:var(--text);animation:splash-line .5s .6s var(--ease) backwards,splash-out .2s 1.4s linear forwards}
   .splash-fly .splash{animation:none}
+  .splash-fly .splash::before{animation:splash-clear .35s .5s linear forwards}
   .splash-fly .splash-name{animation:none}
   .splash-fly .splash-kanji,.splash-fly .nav-logo{visibility:hidden}
   .splash-fly .hero-sign{position:relative;z-index:201}
@@ -116,6 +124,7 @@ html[lang=ja] .hero-name{position:absolute;width:1px;height:1px;overflow:hidden;
 @keyframes splash-in{from{opacity:0;transform:translateY(12px)}}
 @keyframes splash-line{from{transform:scaleX(0)}}
 @keyframes splash-out{to{opacity:0;visibility:hidden}}
+@keyframes splash-clear{to{opacity:0;visibility:hidden}}
 
 /* 節。左に題と目次、右に中身 */
 main>section{background:var(--bg);scroll-margin-top:calc(var(--nav-h)*-1)}
@@ -143,9 +152,12 @@ main>section{background:var(--bg);scroll-margin-top:calc(var(--nav-h)*-1)}
 
 /* 一覧の一件 */
 .pub-item,.media-item,.timeline-item,.pub-count,.row-list li{display:grid;grid-template-columns:5.5rem minmax(0,1fr);column-gap:1.5rem;align-items:baseline;padding-block:.8rem;border-top:1px solid var(--border)}
+/* 線は行と行のあいだだけに引く。一覧の上には、節の線か見出しがもうある */
+:is(.pub-list,.media-list,.timeline,.video-list,.works-grid,.pub-counts,.row-list,.facts,.steps,.uses)>:first-child{border-top:0;padding-top:0}
+.cat-title+*>:first-child{padding-top:.25rem}
 .pub-year,.media-tag,.timeline-year,.row-year{font-size:var(--fs-s);line-height:1.7;color:var(--text-sub);font-variant-numeric:tabular-nums}
 .same{visibility:hidden}
-.pub-authors,.pub-venue,.pub-tag,.media-info p,.timeline-desc,.row-sub,.pub-count .sub{font-size:var(--fs-s);line-height:1.75;color:var(--text-sub)}
+.pub-authors,.pub-note,.pub-venue,.pub-tag,.media-info p,.timeline-desc,.row-sub,.pub-count .sub{font-size:var(--fs-s);line-height:1.75;color:var(--text-sub)}
 .pub-content{font-size:var(--fs-s)}
 .pub-authors,.pub-title{display:block}
 .pub-title{font-size:var(--fs-m);font-weight:500;line-height:1.7}
@@ -171,7 +183,14 @@ p,dd,figcaption,.pub-title,.timeline-title,.row-text,.media-info h4{text-wrap:pr
 .photo-row figure{flex:var(--ar) 1 0;min-width:0}
 .photo-row :is(img,video){width:100%;height:auto;aspect-ratio:var(--ar)}
 .photo-row video:not([controls]){cursor:pointer}
-.play{margin:-.4rem 0 -.4rem 1em;padding-block:.4rem;color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+/* 動画の右下に置く、止める印と流す印 */
+.movie{display:grid;grid-template-columns:minmax(0,1fr)}
+.movie>video,.play{grid-area:1/1}
+.play:not([hidden]){place-self:end;display:grid;place-items:center;width:32px;height:32px;background:rgba(10,10,10,.62)}
+.play svg{width:16px;height:16px;fill:#fff;stroke:#fff;stroke-width:2.5}
+.play path:last-child{stroke:none}
+.play.on path:last-child,.play:not(.on) path:first-child{display:none}
+@media(pointer:coarse){.play:not([hidden]){width:44px;height:44px}}
 figcaption{margin-top:.5rem;font-size:var(--fs-s);line-height:1.6;color:var(--text-sub)}
 .about-catch{font-family:var(--font-serif);font-size:var(--fs-xl);font-weight:600;line-height:1.6;letter-spacing:.04em}
 .about-body{max-width:38em;margin-top:1.5rem;line-height:2}
@@ -265,14 +284,27 @@ main>section#contact{background:none}
 .steps p,.uses p{max-width:42em;margin-top:.15rem}
 
 /* 詳しいプロフィール */
-.profile{width:min(92vw,46rem);max-height:86dvh;margin:auto;padding:clamp(1.5rem,5vw,3.25rem);border:0;background:var(--bg);color:var(--text);overflow-y:auto;overscroll-behavior:contain}
+.profile{width:min(92vw,46rem);max-height:86dvh;margin:auto;--pad:clamp(1.5rem,5vw,3.25rem);padding:0 var(--pad) var(--pad);border:0;background:var(--bg);color:var(--text);overflow-y:auto;overscroll-behavior:contain}
 .profile::backdrop{background:rgba(10,10,10,.55)}
-.profile-head{display:flex;justify-content:space-between;align-items:start;gap:1rem}
+/* 名前と「×」は、下まで読んでも上に残る */
+.profile-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-inline:calc(var(--pad)*-1);padding:calc(var(--pad)*.75) var(--pad) .5rem;background:var(--bg)}
 .profile-head h2{font-size:var(--fs-xl);font-weight:900;line-height:1.35}
-.profile-head button{padding:.5rem 0 .5rem 1rem;font-weight:500;text-decoration:underline;text-underline-offset:.4em;white-space:nowrap}
+/* 開いたときは名前に注目が移る。押す物ではないので、枠は出さない */
+.profile-head h2:focus{outline:0}
+.profile-head button{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-right:-12px}
+.profile-head svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}
 .profile h3{margin-top:2rem;font-size:var(--fs-m);font-weight:700}
+.profile .profile-head+h3{margin-top:1rem}
 .profile p{margin-top:.35rem;line-height:1.95}
 .profile strong{font-weight:500}
+.profile ul{margin-top:.35rem;padding:0;list-style:none}
+.profile li{line-height:1.7}
+.profile li+li{margin-top:.4rem}
+/* 狭い画面では、画面いっぱいに開く。iPhone の Safari は、後ろを暗くする幕をアドレスバーの後ろまで描かない */
+@media(max-width:700px){
+  .profile{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;--pad:var(--gutter);padding-bottom:4rem}
+  .profile-head{padding-block:.75rem}
+}
 html:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:no-preference){
   .profile[open]{animation:open .22s var(--ease)}
@@ -317,7 +349,7 @@ html[lang=en] .facts>div{grid-template-columns:5.5rem minmax(0,1fr)}
 @media(max-width:1000px){
   :root{--nav-h:60px}
   .nav-links{display:none}
-  .nav-menu{display:block}
+  .nav-menu{display:grid}
   .nav-mobile{position:absolute;inset:100% 0 auto;background:var(--bg);border-bottom:1px solid var(--border);padding:.5rem var(--gutter) 1.25rem}
   .nav-mobile.open{display:block}
   .nav-mobile a{display:block;padding-block:.75rem;font-weight:500;border-top:1px solid var(--border)}
@@ -330,7 +362,7 @@ html[lang=en] .facts>div{grid-template-columns:5.5rem minmax(0,1fr)}
   .work-figure figcaption{margin-top:.5rem}
   .sec-index{position:sticky;top:var(--nav-h);z-index:40;display:flex;flex-wrap:wrap;gap:.4rem;margin:0 calc(var(--gutter)*-1) 1.5rem;padding:.5rem var(--gutter);background:var(--bg);border-bottom:1px solid var(--border);transition:top .3s var(--ease)}
   body:has(.nav.hidden) .sec-index{top:0}
-  .sec-index a{padding:.2rem .7rem;border:1px solid var(--border);border-radius:999px;font-size:var(--fs-s);line-height:1.5;color:var(--text)}
+  .sec-index a{padding:.2rem .7rem;border:1px solid var(--border);font-size:var(--fs-s);line-height:1.5;color:var(--text)}
   .sec-index a[aria-current]{background:var(--text);border-color:var(--text);color:#fff;font-weight:500}
 }
 
@@ -364,8 +396,11 @@ html[lang=en] .facts>div{grid-template-columns:5.5rem minmax(0,1fr)}
   .themes{grid-template-columns:minmax(0,1fr);gap:2.25rem}
   .pub-item,.media-item,.timeline-item,.row-list li{grid-template-columns:4.5rem minmax(0,1fr);column-gap:.75rem;padding-block:.7rem}
   .pub-item,.awards-list .media-item{grid-template-columns:2.5rem minmax(0,1fr)}
+  /* 「Web記事」の下の「Web」は、見出しと同じことを言うだけなので、幅を本文に使う */
+  #media-web+.media-list>.media-item{grid-template-columns:minmax(0,1fr)}
+  #media-web+.media-list .media-tag{display:none}
   .pub-title,.media-info :is(h3,h4),.timeline-title{line-height:1.6}
-  .pub-content,.pub-authors,.pub-venue,.media-info p,.timeline-desc{line-height:1.65}
+  .pub-content,.pub-authors,.pub-note,.pub-venue,.media-info p,.timeline-desc{line-height:1.65}
   .pub-count{grid-template-columns:minmax(0,1fr) auto}
   .pub-count .sub{grid-column:1/-1}
   .work-card{grid-template-columns:minmax(0,1fr);row-gap:1rem;padding-block:1.5rem 2.25rem}
@@ -384,7 +419,10 @@ html[lang=en] .facts>div{grid-template-columns:5.5rem minmax(0,1fr)}
   .text-links a,.social-links a{padding-block:.45rem}
   .about-body,.role-compact li{line-height:1.9}
   .is-collapsed>.fold-item{display:none!important}
-  .fold-toggle{display:block;width:100%;margin-top:1rem;padding:.75rem 1rem;border:1px solid var(--text-sub);border-radius:999px;font-weight:500}
+  /* 一覧の最後の行として見せる */
+  .fold-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;padding-block:.9rem;border-top:1px solid var(--border);font-weight:500;text-align:left}
+  .fold-toggle::after{content:"";width:.55rem;height:.55rem;margin:-.3rem .3rem 0 1rem;border:solid var(--text);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+  .fold-toggle[aria-expanded=true]::after{margin-top:.3rem;transform:rotate(-135deg)}
   #contact .sec{padding-block:5rem 4rem}
 }
 

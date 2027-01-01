@@ -21,14 +21,16 @@ function start(){
 loaded.then(()=>setTimeout(()=>root.classList.add('ready'),600));
 
 /* ===== 最初に出る名前を、左上のロゴと右下の署名の場所へ動かす =====
-   文字が消え始めるときに動かし始める。間に合わなければ何もしない。CSS だけで消える */
+   文字が消え始めるときに動かし始める。間に合わなければ何もしない。CSS だけで消える。
+   地の色は、動かし始めてから 0.5 秒後に消し始める（site.css の splash-clear）。遅れて始まっても、名前だけが中身の上に残らない */
 (function(){
   const name=$('.splash-name'), from=$('.splash-kanji'), sign=$('.hero-sign'), logo=$('.nav-logo');
   if(!name||!from||!sign||!logo||!root.classList.contains('has-splash'))return;
   from.addEventListener('animationstart',function start(e){
     if(e.animationName!=='splash-out')return;
     from.removeEventListener('animationstart',start);
-    if(root.classList.contains('splash-done'))return;
+    const out=from.getAnimations?from.getAnimations().find(a=>a.animationName==='splash-out'):null;
+    if(root.classList.contains('splash-done')||!out||out.currentTime-out.effect.getTiming().delay>120)return;
     const how={duration:750,easing:'cubic-bezier(.5,0,.1,1)',fill:'both'}, move=(dx,dy,s)=>`translate(${dx}px,${dy}px) scale(${s})`;
     const a=from.getBoundingClientRect(), k=a.width/from.viewBox.baseVal.width, n=name.getBoundingClientRect(), l=logo.getBoundingClientRect();
     root.classList.add('splash-fly');
@@ -39,7 +41,8 @@ loaded.then(()=>setTimeout(()=>root.classList.add('ready'),600));
         return ji.animate([{transform:move(a.left+v.x*k-b.left,a.top+v.y*k-b.top,v.width*k/b.width)},{transform:'none'}],{...how,delay:(3-i)*40});
       })];
     const end=()=>{root.classList.add('splash-over');root.classList.remove('splash-fly');fly.forEach(f=>f.cancel())};
-    Promise.all(fly.map(f=>f.finished)).then(end,()=>{});
+    Promise.all(fly.map(f=>f.finished)).then(end,end);
+    setTimeout(end,1600);
     ['pointerdown','keydown','scroll'].forEach(t=>addEventListener(t,end,{once:true,passive:true}));
   });
 })();
@@ -60,7 +63,6 @@ function setMenu(open){
   if(!menu)return;
   mobile.classList.toggle('open',open);
   menu.setAttribute('aria-expanded',String(open));
-  menu.textContent=open?(isEn()?'Close':'閉じる'):(isEn()?'Menu':'メニュー');
 }
 if(menu){
   menu.addEventListener('click',()=>setMenu(!mobile.classList.contains('open')));
@@ -121,7 +123,7 @@ function setLang(to){
   }));
   root.lang=to;
   // 英語の画面に残る日本語の題や会場名は、日本語として読み上げられるようにする
-  $$('.pub-authors,.pub-title,.pub-venue').forEach(el=>{
+  $$('.pub-authors,.pub-title,.pub-note,.pub-venue').forEach(el=>{
     if(to==='en'&&JA.test(el.textContent))el.lang='ja';else el.removeAttribute('lang');
   });
   setMenu(false);
@@ -202,6 +204,11 @@ document.addEventListener('langchange',nameLinks);
 const UNIT=/\d{4}[–〜-]\d{2,4}年?(?!\d)|\d{4}年(?:\d{1,2}月(?:\d{1,2}日)?)?(?:〜(?:\d{1,2}(?:月(?:\d{1,2}日)?|日))?)?|(?:pp\.)?[A-Za-z0-9]*\d-[A-Za-z]*\d+|Hack-1グランプリ|(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]* (?:\d{1,2}(?:[–-]\d{1,2})?, )?\d{4}|株式会社[A-Za-z][A-Za-z0-9 ]*[A-Za-z0-9]/g;
 const KATAKANA=/[ァ-ヶー]{4,}[とのやをはがにで]?/g;
 const COUNT=/[ァ-ヶー一-龠]{0,8}\d+(?:件|本)?/g;
+const NAME=/渡邉英徳(?:研究室|教授)?|情報学環|茂木健一郎|竹下隆一郎|中村純典|デザインエンジニア|リアルタイム/g;
+const WORD=/[一-龠々ァ-ヶーA-Za-z0-9]{2,}/g, PART=/第?\d+[一-龠々]+|[一-龠々]{2,}|[ァ-ヶー]{2,}/g;
+/* 漢字やカタカナの語。9字までは続いた全体を、それより長いものは漢字とカタカナの変わり目で分けて、ひとまとまりにする。
+   狭い画面で行が短くなりすぎないように、漢字は9字、カタカナは13字まで */
+const words=s=>[...s.matchAll(WORD)].flatMap(m=>m[0].length<10?[[m.index,m[0]]]:[...m[0].matchAll(PART)].map(p=>[m.index+p.index,p[0]])).filter(([,t])=>/[一-龠ァ-ヶ]/.test(t)&&t.length<(/[^ァ-ヶー]/.test(t)?10:14));
 function group(node,at,len){
   const d=node.splitText(at), s=document.createElement('span');
   d.splitText(len);
@@ -232,7 +239,11 @@ function keepTogether(){
   /* 日付、ページ番号、会社名。行の初めにあれば途中で折れないので、そのままにする。まとめると、Safari が会社名の前にわずかな空きを足す */
   run('.pub-title,.pub-venue,.media-info,.timeline-title,.timeline-desc,.work-body,.work-title,.theme,.about-body,.video-item,.row-text,.facts,.work-lead,.sec-body>p,.steps,.uses,.contact-main',UNIT,(t,n,at)=>!n.data.slice(0,at).trim()&&startsLine(n));
   /* 目立つ文章のカタカナの語。題は、文節で折り返せないブラウザ（Safari など）でだけまとめる。長すぎる語は狭い画面からはみ出すので除く */
-  run('.about-body,.work-lead,.contact-main p'+(CSS.supports('word-break','auto-phrase')?'':',.sec-title,.theme h3,.work-body h4,.work-title,.facts dd'),KATAKANA,t=>t.length>13);
+  run('.about-body,.work-lead,.sec-body>p,.contact-main p'+(CSS.supports('word-break','auto-phrase')?'':',.sec-title,.theme h3,.work-body h4,.work-title,.facts dd'),KATAKANA,t=>t.length>13);
+  /* 人の名前。文の中にあっても途中で折らない */
+  run('.about-body,.theme,.work-body,.work-lead,.sec-body>p,.pub-title,.pub-venue,.media-info,.timeline-title,.timeline-desc,.video-item,.row-text,.profile p,.profile li',NAME);
+  /* 一覧の題と細かい行。語（名前、会場、役割）を途中で折らない。行は、ひらがなや記号のあとで折れる */
+  $$('.pub-content>span,.media-info :is(h3,h4,p),.timeline-title,.timeline-desc,.video-item p,.work-meta,.row-text,figcaption,.profile :is(p,li)').forEach(el=>textNodes(el).forEach(n=>words(n.data).reverse().forEach(w=>group(n,w[0],w[1].length))));
   /* 「ポスター3」「著書2件」のような、名前と数 */
   if(!isEn())run('.pub-count .sub',COUNT);
 }
@@ -240,13 +251,13 @@ keepTogether();
 document.addEventListener('langchange',keepTogether);
 
 /* ===== 写真の並びにある動画。音を出さずに流し続ける =====
-   見えている間だけ動かし、説明の横のボタンで止められる。ファイルも、見えるまで読み込まない。
+   見えている間だけ動かし、右下のボタンで止められる。ファイルも、見えるまで読み込まない。
    動きを減らす設定、通信量を抑える設定、自動で流せないとき（省電力の iPhone など）は、押すまで流さない */
 $$('.play').forEach(b=>{
   // 波が毎回読んでいる still には、設定が変わった知らせが届かないことがあるので、別に持つ
   const v=$('video',b.closest('figure')), net=navigator.connection, calm=matchMedia(still.media);
   let on=!calm.matches&&!(net&&net.saveData), seen=false;
-  const label=()=>{b.textContent=isEn()?(on?'Pause video':'Play video'):(on?'動画を止める':'動画を再生')};
+  const label=()=>{b.classList.toggle('on',on);b.setAttribute('aria-label',isEn()?(on?'Pause video':'Play video'):(on?'動画を止める':'動画を再生'))};
   const run=()=>{
     if(on&&seen)v.play().catch(e=>{if(e.name!=='AbortError'){on=false;label()}});else v.pause();
     label();
